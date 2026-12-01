@@ -37,6 +37,7 @@ L = {
  "finplan": link("Finland, action plan 2024–2027 (2025:93)", "https://valtioneuvosto.fi/-/1410853/perus-ja-ihmisoikeustoimintaohjelma-vahvistamaan-oikeusvaltion-perusrakenteita"),
  "crpdfin": link("CRPD/C/FIN/CO/1", "https://docs.un.org/en/CRPD/C/FIN/CO/1"),
  "uhri": link("UHRI", "https://uhri.ohchr.org/en"),
+ "huridocs": link("HURIDOCS on UHRI labelling", "https://huridocs.org/resource-library/human-rights-research-databases/universal-human-rights-index/"),
  "uhriplus": link("UHRI+ dashboard", "https://doi.org/10.5281/zenodo.21319464"),
  "cescrgeo": link("E/C.12/GEO/CO/3", "https://docs.un.org/en/E/C.12/GEO/CO/3"),
  "ccprmda": link("CCPR/C/MDA/CO/4", "https://docs.un.org/en/CCPR/C/MDA/CO/4"),
@@ -184,7 +185,7 @@ slides.append(f'''
   <h2>The pilot asks how much checking AI sorting needs</h2>
   <p class="lead wide">The task: placing the 66 paragraphs of the CRPD’s 2025 concluding observations on Finland (33 concerns, 33 recommendations) under the 20 themes of Finland’s action plan 2024–2027.</p>
   <div class="flow flow3">
-    <div class="step people"><span class="who">people, no model</span><b>Reference</b><p>Two researchers, separately, link the UN’s own subject labels (UHRI) to the plan’s themes, once. Each paragraph’s labels then point to its expected themes.</p></div>
+    <div class="step people"><span class="who">people, no model in this step</span><b>Reference</b><p>Two researchers, separately, link the UN’s own subject labels (UHRI: machine-suggested, reviewed by OHCHR staff) to the plan’s themes, once. Each paragraph’s labels then point to its expected themes.</p></div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="step model"><span class="who">four models</span><b>Sorting</b><p>Each model places every paragraph under one or more of the plan’s themes.</p></div>
     <div class="arrow" aria-hidden="true">→</div>
@@ -199,7 +200,7 @@ slides.append(f'''
   </div>
   <p class="note why-check">Checking is needed, since even legal research tools that retrieve sources before answering hallucinated in 17–33% of queries.</p>
   <p class="status"><b>Status:</b> Finland: first reference done (about 7 hours), second in progress · Georgia and Moldova (plans adopted before the CESCR and Human Rights Committee reviews of 2026): materials prepared · no model runs yet</p>
-  {footer([L["finplan"], L["crpdfin"], L["uhri"], L["cescrgeo"], L["ccprmda"], L["magesh"]])}
+  {footer([L["finplan"], L["crpdfin"], L["uhri"], L["huridocs"], L["cescrgeo"], L["ccprmda"], L["magesh"]])}
 </section>''')
 
 # ---------- 7. conclusions and next steps ----------
@@ -422,7 +423,7 @@ blockquote{font-size:26px;padding:26px 30px;margin-bottom:24px}
 .step{padding:20px 22px}
 .step b{font-size:28px}
 .step p{font-size:21.5px}
-.status{margin-top:26px;font-size:22px}
+.status{margin-top:22px;font-size:20px}
 .end h3{font-size:31px}
 .end p{font-size:23.5px;margin-bottom:14px}
 .parts li{font-size:21px;padding:7px 0}
