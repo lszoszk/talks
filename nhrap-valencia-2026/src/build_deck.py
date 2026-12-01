@@ -309,7 +309,7 @@ p{font-size:24px;line-height:1.4}
 .card{background:var(--card);border-radius:10px;padding:24px 26px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-footer.src{position:absolute;left:72px;right:130px;bottom:26px;font-size:16px;line-height:1.35;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+footer.src{position:absolute;left:72px;right:250px;bottom:26px;font-size:15px;line-height:1.35;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
 footer.src a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:2px}
 .pageno{position:absolute;right:72px;bottom:28px;font:600 16px var(--sans);color:var(--ink)}
 .dark .pageno{color:#C9D3E0}
@@ -486,15 +486,19 @@ blockquote{font-size:26px;padding:26px 30px;margin-bottom:24px}
 .frag.shown{opacity:1}
 /* help */
 /* controls: previous, next, full screen; shown on mouse movement or keyboard focus */
-#ctrl{position:fixed;right:10px;bottom:8px;display:flex;gap:6px;align-items:center;z-index:5;opacity:0;transition:opacity .2s}
-.ui #ctrl,#ctrl:focus-within{opacity:1}
-#ctrl button{font:600 15px var(--sans);color:#fff;background:rgba(27,42,65,.92);border:1px solid rgba(255,255,255,.4);border-radius:8px;min-width:44px;min-height:44px;padding:0 12px;cursor:pointer}
-#ctrl button:disabled{opacity:.45;cursor:default}
-#ctrl .keys{font:13px var(--sans);color:#ddd;background:rgba(17,17,17,.75);border-radius:6px;padding:4px 8px}
+#ctrl{position:absolute;right:28px;bottom:16px;display:flex;gap:6px;align-items:center;z-index:5}
+#ctrl button{font:600 26px/1 var(--sans);color:var(--navy);background:rgba(255,255,255,.8);border:1.5px solid var(--line);border-radius:8px;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#ctrl button:hover{border-color:var(--navy)}
+#ctrl button:disabled{opacity:.35;cursor:default}
+#ctrl svg{width:20px;height:20px}
+#ctrl #pg{font:600 16px var(--sans);color:var(--ink);min-width:62px;text-align:center}
+#ctrl.on-dark button{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
+#ctrl.on-dark #pg{color:#C9D3E0}
+#stage .pageno{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:3px}
-.dark a:focus-visible,#ctrl button:focus-visible{outline-color:var(--peach)}
-@media (prefers-reduced-motion:reduce){.frag,#ctrl{transition:none}}
+.dark a:focus-visible,#ctrl.on-dark button:focus-visible{outline-color:var(--peach)}
+@media (prefers-reduced-motion:reduce){.frag{transition:none}}
 /* reading view: phones and narrow or portrait screens get the slides stacked and reflowed, not scaled down */
 @media screen{
 .reading,.reading body{overflow:auto;height:auto;background:var(--bg)}
@@ -539,7 +543,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .reading figcaption{font-size:16px;margin-top:0}
 .reading figcaption .overall{font-size:14px}
 .reading footer.src{position:static;margin-top:16px;font-size:13px}
-.reading .pageno{position:static;margin-top:8px;font-size:13px;text-align:right}
+.reading .pageno{display:block!important;position:static;margin-top:8px;font-size:13px;text-align:right}
 .reading .title .logos{position:static;align-self:flex-start;margin-bottom:8px}
 .reading .title .logos img{height:44px}
 .reading .subtitle{font-size:19px!important;margin-bottom:20px}
@@ -554,6 +558,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
  .slide{display:flex!important;position:relative;width:1600px;height:900px;page-break-after:always;break-after:page}
  .frag{opacity:1!important}
  #ctrl,#sr{display:none}
+ #stage .pageno{display:block!important}
 }
 '''
 
@@ -566,7 +571,7 @@ JS = r'''
  const label=i=>(i<total?'Slide '+(i+1)+' of '+total:'Appendix')+': '+slides[i].dataset.title;
  slides.forEach((s,i)=>{const n=document.createElement('div');n.className='pageno';n.setAttribute('aria-hidden','true');n.textContent=(i<total?(i+1)+' / '+total:'Appendix');s.appendChild(n);
   s.id='s'+(i+1);s.setAttribute('role','group');s.setAttribute('aria-roledescription','slide');s.setAttribute('aria-label',label(i))});
- const sr=document.getElementById('sr'), prevB=document.getElementById('prev'), nextB=document.getElementById('next'), fsB=document.getElementById('fs');
+ const sr=document.getElementById('sr'), ctrl=document.getElementById('ctrl'), pg=document.getElementById('pg'), prevB=document.getElementById('prev'), nextB=document.getElementById('next'), fsB=document.getElementById('fs');
  let cur=0;
  // reading view on phones and narrow or portrait screens: slides stacked and reflowed
  const mq=matchMedia('(max-width: 820px), (max-aspect-ratio: 4/5)');
@@ -576,18 +581,17 @@ JS = r'''
  function frags(i){return ONLINE_FLAG||reading()?[]:[...slides[i].querySelectorAll('.frag')]}
  function show(i,fromBack){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
   frags(cur).forEach(f=>f.classList.toggle('shown',!!fromBack));history.replaceState(null,'','#'+(cur+1));document.title=slides[cur].dataset.title+' · Assistance Without Surrender';
-  if(!reading())sr.textContent=label(cur);prevB.disabled=cur===0;nextB.disabled=cur===slides.length-1}
+  if(!reading())sr.textContent=label(cur);prevB.disabled=cur===0;nextB.disabled=cur===slides.length-1;
+  pg.textContent=cur<total?(cur+1)+' / '+total:'Appendix';ctrl.classList.toggle('on-dark',slides[cur].classList.contains('dark'))}
  function next(){const h=frags(cur).find(f=>!f.classList.contains('shown'));if(h){h.classList.add('shown');return}if(cur<slides.length-1)show(cur+1)}
  function prev(){const s=frags(cur).filter(f=>f.classList.contains('shown'));if(s.length){s[s.length-1].classList.remove('shown');return}if(cur>0)show(cur-1,true)}
  // full screen from the F key or the button (Safari uses the webkit names; the button is hidden where there is no full-screen mode, e.g. on iPhone)
  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
  function toggleFS(){if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(root.requestFullscreen||root.webkitRequestFullscreen).call(root)}
- function fsState(){fsB.textContent=fsEl()?'Exit full screen':'Full screen'}
+ function fsState(){const t=fsEl()?'Exit full screen (F)':'Full screen (F)';fsB.setAttribute('aria-label',t.replace(' (F)',''));fsB.title=t}
  if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))fsB.hidden=true;
  fsB.addEventListener('click',toggleFS);document.addEventListener('fullscreenchange',fsState);document.addEventListener('webkitfullscreenchange',fsState);
  prevB.addEventListener('click',prev);nextB.addEventListener('click',next);
- let idle;const wake=()=>{document.body.classList.add('ui');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.remove('ui'),2500)};
- addEventListener('mousemove',wake,{passive:true});
  addEventListener('keydown',e=>{
   if(e.key==='f'||e.key==='F'){toggleFS();return}
   const el=e.target.closest?e.target:document.body;
@@ -596,7 +600,7 @@ JS = r'''
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='Home')show(0);else if(e.key==='End')show(total-1)});
  addEventListener('click',e=>{if(reading()||(e.target.closest&&e.target.closest('a,button')))return;(e.clientX>innerWidth/3?next:prev)()});
- let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;if(!reading())wake()},{passive:true});
+ let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
  addEventListener('touchend',e=>{if(tx===null||reading())return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null});
  addEventListener('resize',fit);mq.addEventListener('change',()=>{mode();if(reading())slides[cur].scrollIntoView()});
  mode();
@@ -609,8 +613,7 @@ html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assistance Without Surrender</title>
 <style>{CSS + ('.frag{opacity:1}' if ONLINE else '')}</style>{'<script src="../statystyki.js" defer></script>' if ONLINE else ''}</head>
-<body><div id="stage">{"".join(slides)}</div>
-<nav id="ctrl" aria-label="Slide controls"><button id="prev" aria-label="Previous slide">‹</button><button id="next" aria-label="Next slide">›</button><button id="fs">Full screen</button><span class="keys" aria-hidden="true">→ / space · ← · F</span></nav>
+<body><div id="stage">{"".join(slides)}<nav id="ctrl" aria-label="Slide controls"><button id="prev" aria-label="Previous slide" title="Previous slide (←)">‹</button><span id="pg" aria-hidden="true"></span><button id="next" aria-label="Next slide" title="Next slide (→ or space)">›</button><button id="fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav></div>
 <p id="sr" class="sr-only" aria-live="polite"></p>
 <script>{JS.replace('ONLINE_FLAG', 'true' if ONLINE else 'false')}</script></body></html>'''
 OUT.parent.mkdir(parents=True, exist_ok=True)
