@@ -241,7 +241,7 @@ slides.insert(5, f'''
     <div>
       <p class="crit-head">Thirteen criteria for designing a national human rights action plan</p>
       <div class="groups">{crit_rows}</div>
-      <p class="jf"><b>Building tools:</b> the model writes only the code, and the tool counts labels that already exist. The same requests worked in 92%, 57% or 54% of attempts, depending on the model, so every tool is tested once.</p>
+      <p class="jf"><b>Building tools:</b> the model writes only the code, and the tool counts labels that already exist.</p>
     </div>
     <div class="card toolcard">
       <h3>NHRAP Evidence Compiler</h3>
@@ -255,7 +255,7 @@ slides.insert(5, f'''
       <p class="wscode">Workshop code for the AI step: <b id="ws-code">given in the room</b></p>
     </div>
   </div>
-  {footer([link("Chalabi 2025, sec. 3", "https://doi.org/10.1093/jhuman/huaf002"), link("OHCHR Handbook 2002, sec. 9.7", "https://www.ohchr.org/sites/default/files/Documents/Publications/training10en.pdf"), L["uhriplus"], link("NHRAP Evidence Compiler (prototype)", TOOL_URL), L["dellacqua"], L["bakeoff"]])}
+  {footer([link("Chalabi 2025, sec. 3", "https://doi.org/10.1093/jhuman/huaf002"), link("OHCHR Handbook 2002, sec. 9.7", "https://www.ohchr.org/sites/default/files/Documents/Publications/training10en.pdf"), L["uhriplus"], link("NHRAP Evidence Compiler (prototype)", TOOL_URL)])}
 </section>''')
 
 # ---------- appendix: the radars first, then the sources ----------
