@@ -236,7 +236,7 @@ crit_rows = ''.join(f'<div class="grp {k}"><div class="gh">{escape(h)}</div><ul>
 slides.insert(5, f'''
 <section class="slide" data-title="Prototype: NHRAP Evidence Compiler">
   <div class="kicker">Prototype · building tools</div>
-  <h2>Chalabi’s criteria show where a tool can help and where people decide</h2>
+  <h2>Azadeh Chalabi’s criteria show where a tool can help and where people decide</h2>
   <div class="proto">
     <div>
       <p class="crit-head">Thirteen criteria for designing a national human rights action plan</p>
