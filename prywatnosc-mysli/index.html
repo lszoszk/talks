@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prywatność myśli · Łukasz Szoszkiewicz</title>
+<meta name="description" content="Prywatność myśli: prawa człowieka w epoce neurotechnologii. Wystąpienie na Śląskim Festiwalu Nauki, Katowice, 5 grudnia 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Prywatność myśli – shared look (paper, ink, signal red), carried over from the Geneva deck of 5.11.2026 */
+:root{
+  --paper:#F2EFE8; --paper2:#EAE6DD; --rule:#D0CCC4;
+  --ink:#0F0F10; --ink2:#3A3833; --mute:#525049;
+  --red:#B02B27;
+  --night:#15171C; --night2:#1E2128; --nightrule:#3A3D45;
+  --onnight:#F2EFE8; --onnight2:#CFCAC0; --nightmute:#A9A59C; --nightred:#EC8A7F;
+  --onred:#F7F1E8; --onred2:#F2D9D3;
+}
+body{font-family:'Inter', Arial, sans-serif}
+section{background:#F2EFE8;color:#0F0F10;font-family:'Inter', Arial, sans-serif;padding:176px 128px 160px;display:flex;flex-direction:column;gap:40px;box-sizing:border-box}
+section.dark{background:#15171C;color:#F2EFE8}
+section.red{background:#B02B27;color:#F7F1E8}
+section.cover{padding:176px 128px 128px;justify-content:space-between}
+section.photo{padding:128px;justify-content:flex-end}
+
+a{color:inherit;text-decoration:underline;text-decoration-color:#B02B27;text-underline-offset:4px}
+.red a{text-decoration-color:#F2D9D3}
+
+/* header band: running title left, page right */
+.top{position:absolute;left:128px;top:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between;border-bottom:1px solid #D0CCC4;padding:0 0 16px;box-sizing:border-box}
+.dark .top{border-bottom:1px solid #3A3D45}
+.red .top{border-bottom:1px solid #D9817B}
+
+/* type scale: 150 / 96 / 64 / 32 / 24 */
+.label{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#525049;line-height:1.4}
+.dark .label{color:#A9A59C}
+.red .label{color:#F2D9D3}
+.eyebrow{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:4px;text-transform:uppercase;color:#B02B27;line-height:1.4}
+.dark .eyebrow{color:#EC8A7F}
+.red .eyebrow{color:#F2D9D3}
+.display{font-family:'Instrument Serif', Georgia, serif;font-size:150px;font-weight:400;line-height:1.0;letter-spacing:0px}
+.subtitle{font-family:'Instrument Serif', Georgia, serif;font-size:96px;font-weight:400;font-style:italic;line-height:1.05;color:#B02B27}
+.title{font-family:'Instrument Serif', Georgia, serif;font-size:96px;font-weight:400;line-height:1.02;letter-spacing:0px}
+.h64{font-family:'Instrument Serif', Georgia, serif;font-size:64px;font-weight:400;line-height:1.1}
+.redtext{color:#B02B27}
+.dark .redtext{color:#EC8A7F}
+.big{font-family:'Instrument Serif', Georgia, serif;font-size:150px;font-weight:400;line-height:0.95;color:#B02B27}
+.lead{font-size:32px;line-height:1.4;color:#3A3833}
+.dark .lead{color:#CFCAC0}
+.red .lead{color:#F7F1E8}
+.ct{font-size:32px;font-weight:600;line-height:1.3}
+.small{font-size:24px;line-height:1.4;color:#525049}
+.dark .small{color:#A9A59C}
+.red .small{color:#F2D9D3}
+.name{font-size:32px;font-weight:600;color:#0F0F10}
+.right{text-align:right}
+
+/* layout */
+.row{display:flex;flex-direction:row;gap:40px}
+.col{display:flex;flex-direction:column;gap:24px}
+.grow{flex:1}
+.card{background:#EAE6DD;border:1px solid #D0CCC4;padding:32px 40px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.dark .card{background:#1E2128;border:1px solid #3A3D45}
+.cardred{border-top:6px solid #B02B27}
+.dark .cardred{border-top:6px solid #EC8A7F}
+.pill{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B02B27;border:1px solid #B02B27;padding:10px 20px;line-height:1.4}
+.byline{display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;border-top:1px solid #D0CCC4;padding:24px 0 0}
+.aff{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.titleblock{display:flex;flex-direction:column;gap:28px}
+.quote{font-family:'Instrument Serif', Georgia, serif;font-size:64px;font-style:italic;line-height:1.1}
+.rule{border-top:1px solid #D0CCC4;padding:16px 0 0}
+.dark .rule{border-top:1px solid #3A3D45}
+
+/* full-bleed photo and the card laid over it */
+.bleed{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.over{background:#F2EFE8;border:1px solid #D0CCC4;padding:40px 48px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+
+/* sources: one pinned row at the bottom */
+.src{position:absolute;left:128px;bottom:56px;width:1664px;font-size:24px;line-height:1.35;color:#525049}
+.dark .src{color:#A9A59C}
+.red .src{color:#F2D9D3}
+.k{color:#B02B27}
+.dark .k{color:#EC8A7F}
+.red .k{color:#F7F1E8}
+
+/* motion: content rises in on arrival; speaker-paced reveals */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0px)}}
+.in{animation:rise 600ms ease-out both;animation-delay:calc(var(--i,0) * 140ms)}
+.fragment{opacity:0;transform:translateY(16px);transition:opacity 450ms ease-out, transform 450ms ease-out}
+.fragment.visible{opacity:1;transform:translateY(0px)}
+
+
+html,body{margin:0;height:100%}
+body{background:#111214;font-family:'Inter',Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;margin:0}
+#stage>section *{margin:0}
+#stage>section:not(.on){display:none}
+.dark .name{color:#F2EFE8}
+.dark .pill{color:#EC8A7F;border-color:#EC8A7F}
+.dark .big{color:#EC8A7F}
+.dark .byline{border-top-color:#3A3D45}
+.dark a{text-decoration-color:#EC8A7F}
+video.clip{display:block;background:#000}
+#hud{position:fixed;right:14px;bottom:10px;display:flex;gap:6px;z-index:20;opacity:.22;transition:opacity .2s}
+#hud:hover,#hud:focus-within{opacity:1}
+#hud button,#readbar button{font:500 14px 'JetBrains Mono',ui-monospace,monospace;background:#EAE6DD;color:#0F0F10;border:1px solid #D0CCC4;padding:7px 11px;cursor:pointer;border-radius:3px}
+#hud button:hover{color:#B02B27}
+#hud #pg{font:500 14px 'JetBrains Mono',ui-monospace,monospace;color:#EAE6DD;padding:8px 6px;align-self:center}
+#readbar{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* reading view: phones get the slides stacked and reflowed, not scaled down */
+.read,.read body{height:auto;overflow:auto;background:#F2EFE8}
+.read[data-eff="dark"],.read[data-eff="dark"] body{background:#15171C}
+.read #hud{display:none}
+.read #readbar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#0F0F10;color:#F2EFE8;font:500 12px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.read #readbar button{font-size:12px;padding:5px 8px}
+.read #stage{position:static;transform:none!important;width:auto;height:auto}
+.read #stage>section{display:flex!important;position:relative;width:auto!important;height:auto!important;padding:26px 18px 30px!important;gap:14px!important;justify-content:flex-start!important;border-bottom:1px solid #D0CCC4;overflow:visible}
+.read #stage>section.dark{border-bottom-color:#3A3D45}
+.read .top{position:static!important;width:auto!important;padding:0 0 8px!important}
+.read .label,.read .eyebrow{font-size:11px!important;letter-spacing:1.5px!important}
+.read .display{font-size:46px!important}
+.read .subtitle{font-size:26px!important}
+.read .title{font-size:32px!important}
+.read .h64{font-size:26px!important}
+.read .big{font-size:54px!important}
+.read .quote{font-size:24px!important}
+.read .lead,.read .ct,.read .name{font-size:17px!important}
+.read .small,.read .src{font-size:13px!important}
+.read .row{flex-direction:column!important;gap:14px!important;align-items:stretch!important}
+.read [style*="width:"]{width:auto!important}
+.read .col,.read .grow{flex:none!important}
+.read img,.read video.clip{width:100%!important;height:auto!important;max-width:100%}
+.read .src{position:static!important;width:auto!important}
+.read #landscape img{height:200px!important}
+.read .bleed{position:static!important;width:100%!important;height:auto!important}
+.read .over{width:auto!important;padding:16px!important}
+.read .card{padding:16px!important}
+.read .qrbox,.read #cover iframe.embed{display:none!important}
+.read iframe.embed{position:static!important;width:100%!important;height:auto!important;aspect-ratio:772/380}
+.read .embedspace{display:none}
+.read .byline{flex-direction:column;align-items:flex-start;gap:8px}
+.read .aff{align-items:flex-start}
+.read .right{text-align:left!important}
+.read [style*="white-space:nowrap"]{white-space:normal!important}
+.read .fragment{opacity:1!important;transform:none!important}
+.read .in{animation:none!important}
+@media (prefers-reduced-motion:reduce){.in{animation:none!important}.fragment{transition:none!important}}
+
+</style>
+<script>try{var t=localStorage.getItem('pm-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../statystyki.js" defer></script>
+</head>
+<body>
+<div id="readbar"><span>Prywatność myśli · Katowice, 5.12.2026</span><span><button type="button" class="themeB">Ciemny</button> <button type="button" id="deckB">Prezentacja</button></span></div>
+<main id="stage">
+<section id="cover" data-title="Prywatność myśli" class="cover" data-transition="fade">
+<div class="top"><p class="label">Śląski Festiwal Nauki · Katowice</p><p class="label">05.12.2026</p></div>
+<div class="qrbox" style="position:absolute;left:1612px;top:726px;width:180px;display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+<p class="label right" style="white-space:nowrap">Slajdy na telefon</p>
+<img src="assets/qr.png" alt="Kod QR do slajdów: lszoszk.github.io/talks/prywatnosc-mysli" style="width:180px;height:180px;object-fit:contain;background:#FFFFFF">
+</div>
+<div class="titleblock">
+<p class="eyebrow">Mózg · dane · prawo</p>
+<h1 class="display">Prywatność myśli</h1>
+<p class="subtitle">prawa człowieka w epoce neurotechnologii</p>
+</div>
+<div class="grow"></div>
+<div class="byline" style="width:1452px">
+<p class="name">dr Łukasz Szoszkiewicz</p>
+<div class="aff"><p class="label right">Wydział Prawa i Administracji UAM</p><p class="label right"><a href="https://neuroscience.amu.edu.pl/">Centrum Neuronauki Poznawczej</a> UAM</p></div>
+</div>
+<iframe class="embed" style="position:absolute;left:128px;top:220px;width:1452px;height:610px;border:0;background:transparent" aria-hidden="true" tabindex="-1" title="Symulacja zapisu EEG" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%;height:100%}&lt;/style&gt;
+&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;const _dk=()=&gt;{try{return parent.document.documentElement.dataset.eff===&#x27;dark&#x27;}catch(e){return false}};const _MUTE=()=&gt;_dk()?&#x27;#A9A59C&#x27;:&#x27;#525049&#x27;;const _RULE=()=&gt;_dk()?&#x27;#3A3D45&#x27;:&#x27;#D0CCC4&#x27;;
+
+// Simulated EEG of a person reading the slide title (illustrative, not recorded data).
+// F7 (frontal): eye-movement steps and a blink, little alpha.
+// O1 (occipital): eyes-open alpha that weakens while reading, small lambda response after each fixation.
+// Coordinates are slide px; the embed sits at slide (128,220), 1452x610 (the QR code takes the bottom-right corner).
+const W=1452,H=610,RED=&#x27;176,43,39&#x27;,OX=128,OY=220,GUT=210;
+const HEAD_Y=376,CH=[{name:&#x27;F7 · OCZY&#x27;,y:394,h:90},{name:&#x27;O1 · WZROK&#x27;,y:508,h:90}];
+const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);
+const strips=CH.map(()=&gt;document.createElement(&#x27;canvas&#x27;));
+let s=1;
+function size(){const d=devicePixelRatio||1;c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);s=c.width/W;strips.forEach((st,k)=&gt;{st.width=c.width;st.height=Math.round(CH[k].h*s);});}
+addEventListener(&#x27;resize&#x27;,size);size();
+
+// fixations on the title: [slide x, line, duration ms]; &quot;w&quot; is skipped,
+// refixations on &quot;Prywatność&quot; and &quot;neurotechnologii&quot;; shown 1.4x slower than real time
+const L1=329-OY,L2=477-OY,SLOW=1.4;
+const FIX=[[300,L1,250],[560,L1,180],[860,L1,240],[215,L2,220],[500,L2,260],[885,L2,200],[1170,L2,250],[1430,L2,190]];
+const REST1=2200,REST2=2600,BLINK_AT=900;
+const ev=[];let t=REST1;
+FIX.forEach((f,i)=&gt;{const fx=f[0]-OX;let sac=0;if(i){const dx=fx-ev[i-1].x;sac=(Math.abs(dx)&gt;700?50:30)*SLOW;ev[i-1].dxNext=dx;}t+=sac;ev.push({t0:t,t1:t+f[2]*SLOW,x:fx,y:f[1],r:16+f[2]/10});t+=f[2]*SLOW;});
+const READ0=REST1,READ1=t,CYCLE=t+REST2,BLINK=READ1+BLINK_AT;
+
+// background: 1/f-like noise as a sum of AR(1) processes with octave-spaced time constants
+const AR=[.99,.95,.8,.55,.3],NORM=AR.map(a=&gt;Math.sqrt(1-a*a)/.2887),WN=.19;
+let A=1,eog=0,T0=performance.now(),last=0,lastP=0,seed=7;
+const bg=[AR.map(()=&gt;0),AR.map(()=&gt;0)];
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5;}
+function g(d,sd){return Math.exp(-d*d/(2*sd*sd));}
+function pink(st){let v=0;for(let k=0;k&lt;AR.length;k++){st[k]=AR[k]*st[k]+rnd();v+=WN*st[k]*NORM[k];}return v;}
+function sample(T,p,dt){
+  const reading=p&gt;=READ0&amp;&amp;p&lt;READ1;
+  A+=((reading?.5:1)-A)*(1-Math.exp(-dt/300));
+  eog*=Math.exp(-dt/1200);
+  let lam=0;
+  for(const e of ev){
+    if(e.dxNext!==undefined&amp;&amp;lastP&lt;e.t1&amp;&amp;p&gt;=e.t1)eog+=-e.dxNext/420;
+    lam+=.35*g(p-e.t0-90,22);
+  }
+  const ts=T/1000;
+  const env=.3+.7*(.5+.5*Math.sin(2*Math.PI*.37*ts))*(.5+.5*Math.sin(2*Math.PI*.61*ts+1));
+  const al=Math.sin(2*Math.PI*10.2*ts+.6*Math.sin(2*Math.PI*.3*ts));
+  const bl=g(p-BLINK,90);
+  lastP=p;
+  return [eog+2.8*bl+.12*A*al+pink(bg[0]),
+          1.25*A*env*al+lam+.25*bl+pink(bg[1])];
+}
+
+const head=CH.map(()=&gt;({x:0,y:0,px:null,py:null}));
+function step(now){if(!c.width||c.width!==Math.round(innerWidth*(devicePixelRatio||1)))size();if(!c.width)return;
+  const T=now-T0,dt=4;
+  for(let tt=last;tt&lt;T;tt+=dt){
+    const p=tt%CYCLE;
+    if(p&lt;lastP)head.forEach(h=&gt;h.px=null);
+    const v=sample(tt,p,dt),px=GUT+p/CYCLE*(W-GUT);
+    CH.forEach((ch,k)=&gt;{
+      const h=head[k],sx=strips[k].getContext(&#x27;2d&#x27;),py=Math.max(3,Math.min(ch.h-3,ch.h/2-v[k]*15.5));
+      if(h.px!==null&amp;&amp;px&gt;h.px){sx.strokeStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;sx.lineWidth=2.2*s;sx.lineJoin=&#x27;round&#x27;;sx.beginPath();sx.moveTo(h.px*s,h.py*s);sx.lineTo(px*s,py*s);sx.stroke();}
+      sx.clearRect((px+3)*s,0,24*s,strips[k].height);
+      h.px=px;h.py=py;h.x=px;h.y=py;
+    });
+  }
+  last=T;draw(T%CYCLE);
+}
+
+function draw(p){
+  x.clearRect(0,0,c.width,c.height);
+  x.save();x.scale(s,s);
+  const fade=p&lt;READ1?1:Math.max(0,1-(p-READ1)/1200);
+  if(p&gt;=READ0&amp;&amp;fade&gt;0){
+    let prev=null;
+    for(const e of ev){
+      if(p&lt;e.t0)break;
+      const cur=p&lt;e.t1&amp;&amp;p&lt;READ1,grow=cur?.55+.45*Math.min(1,(p-e.t0)/(e.t1-e.t0)):1;
+      if(prev){x.strokeStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+(.45*fade)+&#x27;)&#x27;;x.lineWidth=1.5;x.beginPath();x.moveTo(prev.x,prev.y);x.lineTo(e.x,e.y);x.stroke();}
+      x.fillStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+((cur?.22:.12)*fade)+&#x27;)&#x27;;
+      x.strokeStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+((cur?.9:.45)*fade)+&#x27;)&#x27;;x.lineWidth=cur?2.5:1.5;
+      x.beginPath();x.arc(e.x,e.y,e.r*grow,0,7);x.fill();x.stroke();
+      prev=e;
+    }
+  }
+  x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
+  if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
+  x.textBaseline=&#x27;middle&#x27;;x.textAlign=&#x27;left&#x27;;
+  CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(W,m);x.stroke();x.fillStyle=_MUTE();x.fillText(ch.name,0,m);});
+  x.restore();
+  strips.forEach((st,k)=&gt;{if(st.width&amp;&amp;st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
+  x.save();x.scale(s,s);
+  x.fillStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;
+  CH.forEach((ch,k)=&gt;{x.beginPath();x.arc(head[k].x,ch.y+head[k].y,5,0,7);x.fill();});
+  x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
+  if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
+  x.textBaseline=&#x27;alphabetic&#x27;;
+  x.fillStyle=_MUTE();x.textAlign=&#x27;left&#x27;;x.fillText(&#x27;UPROSZCZONA SYMULACJA · 1,4× WOLNIEJ&#x27;,0,HEAD_Y);
+  const reading=p&gt;=READ0&amp;&amp;p&lt;READ1,blink=Math.abs(p-BLINK)&lt;260;
+  x.fillStyle=reading||blink?&#x27;rgb(&#x27;+RED+&#x27;)&#x27;:_MUTE();x.textAlign=&#x27;right&#x27;;
+  x.fillText(blink?&#x27;MRUGNIĘCIE&#x27;:reading?&#x27;CZYTANIE&#x27;:&#x27;SPOCZYNEK&#x27;,W,HEAD_Y);
+  x.restore();
+}
+
+function reset(){T0=performance.now();last=0;lastP=0;eog=0;A=1;bg.forEach(st=&gt;st.fill(0));head.forEach(h=&gt;h.px=null);strips.forEach(st=&gt;st.getContext(&#x27;2d&#x27;).clearRect(0,0,st.width,st.height));}
+addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data===&#x27;restart&#x27;)reset();});
+if(matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches){T0=0;last=0;step(CYCLE-1);draw(READ1-1);}
+else{(function loop(now){step(now);requestAnimationFrame(loop);})(performance.now());}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+
+</section>
+
+<section id="iga" data-title="Dane neuronalne Igi Świątek w Chinach?" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">02 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Opaska do treningu mentalnego</p>
+<h2 class="title in" style="--i:1">Dane neuronalne Igi Świątek w Chinach?</h2>
+<div class="row" style="gap:48px;align-items:stretch">
+<div class="col in" style="--i:2;gap:12px;width:800px">
+<img src="assets/flashscore-iga.jpg" alt="Zrzut ekranu z Flashscore.pl: artykuł z 19.09.2025 pod tytułem Chiny mogą kraść dane dotyczące mózgu najlepszych sportowców na świecie. Wśród nich Iga Świątek, ze zdjęciem Jannika Sinnera i Igi Świątek" style="width:800px;height:447px;object-fit:cover;object-position:top;border:1px solid #D0CCC4">
+<p class="label">Flashscore.pl · 19.09.2025 · zrzut ekranu</p>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="card cardred in" style="--i:3;gap:12px">
+<p class="label">Strona producenta · psycholożka sportowa</p>
+<p class="lead" style="font-style:italic">„Jedną z moich zawodniczek jest Iga Świątek (…). Używa jej codziennie przed treningiem i po nim, a także po meczach.”</p>
+<p class="small">Daria Abramowicz · tłumaczenie własne</p>
+</div>
+<div class="card in" style="--i:4;gap:12px">
+<p class="label">Śledztwo dziennikarskie · IX 2025</p>
+<p class="small">Producent opaski FocusCalm, chińska firma BrainCo, miał zbierać dane neuronalne sportowców i dzieci. Firma zaprzecza.</p>
+</div>
+</div>
+</div>
+<p class="src"><span class="k">ŹRÓDŁA</span> · <a href="https://focuscalm.com/">focuscalm.com (rekomendacje)</a> / <a href="https://hntrbrk.com/investigations/brainco">Hunterbrook Media, 16.09.2025</a> / <a href="https://www.flashscore.pl/wiadomosci/chiny-moga-krasc-dane-dotyczace-mozgu-najlepszych-sportowcow-na-swiecie-wsrod-nich-iga-swiatek/ptGhK4Rs/">Flashscore.pl</a></p>
+
+</section>
+
+<section id="landscape" data-title="Od opaski do implantu" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">03 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Przegląd: od sklepu do sali operacyjnej</p>
+<h2 class="title in" style="--i:1">Od opaski do implantu</h2>
+<div class="row" style="gap:20px;align-items:flex-start">
+<div class="col grow in" style="--i:2;gap:10px">
+<img src="assets/focuscalm.jpg" alt="Opaska EEG FocusCalm z telefonem pokazującym wynik skupienia w aplikacji" style="width:316px;height:230px;object-fit:contain;background:#FBFAF6;border:1px solid #D0CCC4">
+<p class="label">Konsumenckie</p>
+<p class="ct">Opaski i słuchawki EEG</p>
+<p class="small">prąd · na skórze głowy</p>
+</div>
+<div class="col grow in" style="--i:3;gap:10px">
+<img src="assets/fnirs.jpg" alt="Kobieta w czepku fNIRS z czujnikami optycznymi, obok aparatura i laptop" style="width:316px;height:230px;object-fit:cover;border:1px solid #D0CCC4">
+<p class="label">Konsumenckie, badawcze</p>
+<p class="ct">fNIRS</p>
+<p class="small">światło · natlenienie krwi</p>
+</div>
+<div class="col grow in" style="--i:4;gap:10px">
+<img src="assets/eeg-czepek.jpg" alt="Osoba w laboratorium w czepku z wieloma elektrodami EEG przed komputerem" style="width:316px;height:230px;object-fit:cover;border:1px solid #D0CCC4">
+<p class="label">Badawcze, kliniczne</p>
+<p class="ct">Czepki EEG</p>
+<p class="small">prąd · na skórze głowy</p>
+</div>
+<div class="col grow in" style="--i:5;gap:10px">
+<img src="assets/mri.jpg" alt="Skaner rezonansu magnetycznego w szpitalnej pracowni" style="width:316px;height:230px;object-fit:cover;border:1px solid #D0CCC4">
+<p class="label">Kliniczne, badawcze</p>
+<p class="ct">MRI i fMRI</p>
+<p class="small">przepływ krwi · w skanerze</p>
+</div>
+<div class="col grow in" style="--i:6;gap:10px">
+<img src="assets/macierz-utah.jpg" alt="Rysunek techniczny macierzy Utah: siatka igłowych mikroelektrod" style="width:316px;height:230px;object-fit:contain;background:#FBFAF6;border:1px solid #D0CCC4">
+<p class="label">Kliniczne, inwazyjne</p>
+<p class="ct">Implanty</p>
+<p class="small">prąd · prosto z neuronów</p>
+</div>
+</div>
+<div class="row in" style="--i:7;justify-content:space-between;border-top:2px solid #B02B27;padding:12px 0 0">
+<p class="small">← nieinwazyjne · konsumenckie</p>
+<p class="small right">inwazyjne · kliniczne →</p>
+</div>
+<p class="src"><span class="k">FOT.</span> <a href="https://focuscalm.com/">FocusCalm (producent)</a> ·<a href="https://commons.wikimedia.org/wiki/File:Blonde_fNIRS_lady.jpg">Elisenicolegray, CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:EEG_Experiment_(cropped).jpg">Flexagoon, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:MRI-Philips.JPG">J. Ainali, CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Utah_array_pat5215088.jpg">R.A. Normann, domena publiczna</a> (Wikimedia Commons)</p>
+
+</section>
+
+<section id="modalities" data-title="Co one właściwie rejestrują?" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">04 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Dane neuronalne</p>
+<h2 class="title in" style="--i:1">Co one właściwie rejestrują?</h2>
+<div class="row" style="gap:120px;align-items:flex-start">
+<div class="col grow in" style="--i:2;gap:12px">
+<p class="label">EEG · elektryczność · bezpośrednio</p>
+<div class="embedspace" style="height:380px"></div>
+<p class="small">milisekundy · słabo widać, skąd dokładnie płynie sygnał</p>
+</div>
+<div class="col grow fragment" style="gap:12px">
+<p class="label">fMRI · przepływ krwi · pośrednio</p>
+<img src="assets/fmri.jpg" alt="Dwa przekroje mózgu z rezonansu magnetycznego z czerwono-żółtymi plamami aktywności podczas zadania na pamięć roboczą" style="width:609px;height:380px;object-fit:cover;border:1px solid #D0CCC4">
+<p class="small">sygnał narasta ok. 5–6 s po aktywności · dokładnie widać, gdzie</p>
+</div>
+</div>
+<iframe class="embed" style="position:absolute;left:128px;top:433px;width:772px;height:380px;border:0;background:transparent" aria-hidden="true" tabindex="-1" title="Symulacja zapisu EEG" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%;height:100%}&lt;/style&gt;
+&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;const _dk=()=&gt;{try{return parent.document.documentElement.dataset.eff===&#x27;dark&#x27;}catch(e){return false}};const _MUTE=()=&gt;_dk()?&#x27;#A9A59C&#x27;:&#x27;#525049&#x27;;const _RULE=()=&gt;_dk()?&#x27;#3A3D45&#x27;:&#x27;#D0CCC4&#x27;;
+
+// Simulated two-channel EEG while reading and resting (illustrative, not recorded data).
+const W=772,H=380,RED=&#x27;176,43,39&#x27;,GUT=180,HEAD_Y=28,CH=[{name:&#x27;F7 · OCZY&#x27;,y:56,h:140},{name:&#x27;O1 · WZROK&#x27;,y:220,h:140}];
+const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);
+const strips=CH.map(()=&gt;document.createElement(&#x27;canvas&#x27;));
+let s=1;
+function size(){const d=devicePixelRatio||1;c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);s=c.width/W;strips.forEach((st,k)=&gt;{st.width=c.width;st.height=Math.round(CH[k].h*s);});}
+addEventListener(&#x27;resize&#x27;,size);size();
+const SLOW=1.4,REST1=2200,REST2=2600,BLINK_AT=900,FIXD=[250,180,240,220,260,200,250,190],JUMP=[0,260,300,-1215,285,385,285,260];
+const ev=[];let t=REST1;
+FIXD.forEach((d,i)=&gt;{let sac=0;if(i){sac=(Math.abs(JUMP[i])&gt;700?50:30)*SLOW;ev[i-1].dxNext=JUMP[i];}t+=sac;ev.push({t0:t,t1:t+d*SLOW});t+=d*SLOW;});
+const READ0=REST1,READ1=t,CYCLE=t+REST2,BLINK=READ1+BLINK_AT;
+const AR=[.99,.95,.8,.55,.3],NORM=AR.map(a=&gt;Math.sqrt(1-a*a)/.2887),WN=.19;
+let A=1,eog=0,T0=performance.now(),last=0,lastP=0,seed=7;
+const bg=[AR.map(()=&gt;0),AR.map(()=&gt;0)];
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5;}
+function g(d,sd){return Math.exp(-d*d/(2*sd*sd));}
+function pink(st){let v=0;for(let k=0;k&lt;AR.length;k++){st[k]=AR[k]*st[k]+rnd();v+=WN*st[k]*NORM[k];}return v;}
+function sample(T,p,dt){
+  const reading=p&gt;=READ0&amp;&amp;p&lt;READ1;
+  A+=((reading?.5:1)-A)*(1-Math.exp(-dt/300));
+  eog*=Math.exp(-dt/1200);
+  let lam=0;
+  for(const e of ev){if(e.dxNext!==undefined&amp;&amp;lastP&lt;e.t1&amp;&amp;p&gt;=e.t1)eog+=-e.dxNext/420;lam+=.35*g(p-e.t0-90,22);}
+  const ts=T/1000;
+  const env=.3+.7*(.5+.5*Math.sin(2*Math.PI*.37*ts))*(.5+.5*Math.sin(2*Math.PI*.61*ts+1));
+  const al=Math.sin(2*Math.PI*10.2*ts+.6*Math.sin(2*Math.PI*.3*ts));
+  const bl=g(p-BLINK,90);
+  lastP=p;
+  return [eog+2.8*bl+.12*A*al+pink(bg[0]),1.25*A*env*al+lam+.25*bl+pink(bg[1])];
+}
+const head=CH.map(()=&gt;({x:0,y:0,px:null,py:null}));
+function step(now){if(!c.width||c.width!==Math.round(innerWidth*(devicePixelRatio||1)))size();if(!c.width)return;
+  const T=now-T0,dt=4;
+  for(let tt=last;tt&lt;T;tt+=dt){
+    const p=tt%CYCLE;
+    if(p&lt;lastP)head.forEach(h=&gt;h.px=null);
+    const v=sample(tt,p,dt),px=GUT+p/CYCLE*(W-GUT);
+    CH.forEach((ch,k)=&gt;{
+      const h=head[k],sx=strips[k].getContext(&#x27;2d&#x27;),py=Math.max(3,Math.min(ch.h-3,ch.h/2-v[k]*22));
+      if(h.px!==null&amp;&amp;px&gt;h.px){sx.strokeStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;sx.lineWidth=2.2*s;sx.lineJoin=&#x27;round&#x27;;sx.beginPath();sx.moveTo(h.px*s,h.py*s);sx.lineTo(px*s,py*s);sx.stroke();}
+      sx.clearRect((px+3)*s,0,24*s,strips[k].height);
+      h.px=px;h.py=py;h.x=px;h.y=py;
+    });
+  }
+  last=T;draw(T%CYCLE);
+}
+function draw(p){
+  x.clearRect(0,0,c.width,c.height);
+  x.save();x.scale(s,s);
+  x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
+  if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
+  x.textBaseline=&#x27;middle&#x27;;x.textAlign=&#x27;left&#x27;;
+  CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(W,m);x.stroke();x.fillStyle=_MUTE();x.fillText(ch.name,0,m);});
+  x.restore();
+  strips.forEach((st,k)=&gt;{if(st.width&amp;&amp;st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
+  x.save();x.scale(s,s);
+  x.fillStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;
+  CH.forEach((ch,k)=&gt;{x.beginPath();x.arc(head[k].x,ch.y+head[k].y,5,0,7);x.fill();});
+  x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
+  if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
+  x.textBaseline=&#x27;alphabetic&#x27;;
+  x.fillStyle=_MUTE();x.textAlign=&#x27;left&#x27;;x.fillText(&#x27;SYMULACJA&#x27;,0,HEAD_Y);
+  const reading=p&gt;=READ0&amp;&amp;p&lt;READ1,blink=Math.abs(p-BLINK)&lt;260;
+  x.fillStyle=reading||blink?&#x27;rgb(&#x27;+RED+&#x27;)&#x27;:_MUTE();x.textAlign=&#x27;right&#x27;;
+  x.fillText(blink?&#x27;MRUGNIĘCIE&#x27;:reading?&#x27;CZYTANIE&#x27;:&#x27;SPOCZYNEK&#x27;,W,HEAD_Y);
+  x.restore();
+}
+function reset(){T0=performance.now();last=0;lastP=0;eog=0;A=1;bg.forEach(st=&gt;st.fill(0));head.forEach(h=&gt;h.px=null);strips.forEach(st=&gt;st.getContext(&#x27;2d&#x27;).clearRect(0,0,st.width,st.height));}
+addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data===&#x27;restart&#x27;)reset();});
+if(matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches){T0=0;last=0;step(CYCLE-1);draw(READ1-1);}
+else{(function loop(now){step(now);requestAnimationFrame(loop);})(performance.now());}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<p class="src"><span class="k">ŹRÓDŁA</span> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3073717/">Glover, Overview of functional magnetic resonance imaging (2011)</a> / <span class="k">FOT.</span> <a href="https://commons.wikimedia.org/wiki/File:FMRI_scan_during_working_memory_tasks.jpg">J. Graner, NICoE, domena publiczna (Wikimedia Commons)</a></p>
+
+</section>
+
+<section id="classroom" data-title="Opaski EEG w szkole podstawowej" class="photo" data-transition="fade">
+<img class="bleed" src="assets/jinhua-2019.jpg" alt="Uczniowie szkoły podstawowej w czerwonych chustach podnoszą ręce w klasie; każdy ma na czole opaskę EEG ze świecącą lampką">
+<div class="over in" style="--i:1;width:1100px">
+<p class="eyebrow">Jinhua, Chiny · 2019</p>
+<h2 class="h64">Opaski EEG w szkole podstawowej</h2>
+<p class="lead">Miały mierzyć skupienie uczniów na lekcji. Próbę przerwano po protestach rodziców.</p>
+<p class="ct redtext fragment">Producent: BrainCo. Ta sama firma, co opaska Igi Świątek.</p>
+<p class="small rule">Źródło: <a href="https://www.theguardian.com/world/2019/nov/01/chinese-primary-school-halts-trial-of-device-that-monitors-pupils-brainwaves">The Guardian, 1 listopada 2019</a></p>
+</div>
+
+</section>
+
+<section id="video" data-title="Film" class="dark" data-transition="fade" style="padding:56px 200px 120px;align-items:center">
+<video class="clip" src="assets/neuralink-fragment.mp4" poster="assets/neuralink-kadr.jpg" controls playsinline preload="none" aria-label="Fragment filmu Neuralink z polskimi napisami: po lewej wizualizacja sygnałów z implantu, po prawej pacjent i jego żona na wideorozmowie; na ekranie pojawia się napis I love you" style="--i:0;width:1520px;height:855px;object-fit:cover;border:1px solid #3A3D45"></video>
+<p class="src"><span class="k">FILM</span> · Neuralink, „Speaking With The Mind”, fragment 6:08–6:40, napisy: tłum. własne · materiał promocyjny firmy, nie publikacja naukowa · <a href="https://www.youtube.com/watch?v=_j806JHhCRo">całość na YouTube (18.09.2026)</a> / <a href="https://clinicaltrials.gov/study/NCT07224256">rejestr badania VOICE, NCT07224256</a></p>
+
+</section>
+
+<section id="password" data-title="Hasło do własnych myśli" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">07 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Mowa wewnętrzna · Stanford · 2025</p>
+<h2 class="title in" style="--i:1">Hasło do własnych myśli</h2>
+<div class="row" style="gap:40px;align-items:stretch">
+<div class="card cardred grow in" style="--i:2;justify-content:center;gap:20px">
+<p class="label">Pomyślane hasło odblokowuje dekoder</p>
+<p class="quote redtext">„Chitty Chitty Bang Bang”</p>
+<p class="lead">Bez hasła dekoder milczy, nawet gdy pacjent mówi coś „w głowie”.</p>
+</div>
+<div class="col in" style="--i:3;gap:8px;width:560px;justify-content:center">
+<p class="big">98,75%</p>
+<p class="lead">prób, w których dekoder rozpoznał pomyślane hasło (jeden uczestnik, w czasie rzeczywistym)</p>
+</div>
+</div>
+<p class="lead fragment">Mowa wewnętrzna częściowo „przecieka” do dekodera mowy. Swobodne myślenie? Według autorów: „w dużej mierze bełkot”.</p>
+<p class="src"><span class="k">ŹRÓDŁO</span> · <a href="https://doi.org/10.1016/j.cell.2025.06.015">Kunz i in., Inner speech in motor cortex and implications for speech neuroprostheses, Cell 188 (2025)</a></p>
+
+</section>
+
+<section id="world" data-title="Jak reaguje świat" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">08 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Odpowiedź prawa</p>
+<h2 class="title in" style="--i:1">Jak reaguje świat</h2>
+<div class="row" style="gap:20px;align-items:stretch">
+<div class="card cardred grow in" style="--i:2;gap:10px;padding:28px 32px">
+<p class="h64 redtext">2021</p>
+<p class="ct">Chile</p>
+<p class="small">ochrona aktywności mózgu w konstytucji; w 2023 r. Sąd Najwyższy każe usunąć dane neuronalne senatora</p>
+</div>
+<div class="card cardred grow in" style="--i:3;gap:10px;padding:28px 32px">
+<p class="h64 redtext">2024–25</p>
+<p class="ct">USA i UE</p>
+<p class="small">USA: 4 stany uznają dane neuronalne za wrażliwe. UE: AI Act zakazuje rozpoznawania emocji w szkole i w pracy</p>
+</div>
+<div class="card cardred grow in" style="--i:4;gap:10px;padding:28px 32px">
+<p class="h64 redtext">2025</p>
+<p class="ct">UNESCO</p>
+<p class="small">pierwszy światowy standard etyki neurotechnologii (niewiążący)</p>
+</div>
+<div class="card cardred grow in" style="--i:5;gap:10px;padding:28px 32px">
+<p class="h64 redtext">2026</p>
+<p class="ct">ONZ</p>
+<p class="small">raport Sekretarza Generalnego: dane neuronalne są „wysoce wrażliwe”, także w sądach i policji</p>
+</div>
+</div>
+<p class="small in" style="--i:6">Dla przejrzystości: jestem dyrektorem ds. europejskich w The Neurorights Foundation, która zabiega o takie przepisy.</p>
+<p class="src"><span class="k">ŹRÓDŁA</span> · <a href="https://www.bcn.cl/leychile/navegar?idNorma=1166983">Chile, Ley 21.383</a> / <a href="https://derechocienciaytecnologia.uc.cl/wp-content/uploads/2024/02/CS-105065-2023.pdf">Corte Suprema, Rol 105.065-2023</a> / <a href="https://leg.colorado.gov/bills/hb24-1058">Kolorado</a> / <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1223">Kalifornia</a> / <a href="https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0345.pdf">Montana</a> / <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32024R1689">AI Act</a> / <a href="https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology">UNESCO</a> / <a href="https://docs.un.org/en/A/81/351">ONZ, A/81/351</a></p>
+
+</section>
+
+<section id="emotions" data-title="Emocje: zakaz. Zmęczenie: poza zakazem." data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">09 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Unia Europejska · AI Act (rozporządzenie 2024/1689)</p>
+<h2 class="title in" style="--i:1">Emocje: zakaz. Zmęczenie: poza zakazem.</h2>
+<div class="row" style="gap:40px;align-items:stretch">
+<div class="card cardred grow in" style="--i:2;gap:16px">
+<p class="label">Art. 5 ust. 1 lit. f · od 2 lutego 2025</p>
+<p class="lead">Zakazuje się „wykorzystywania systemów AI do wyciągania wniosków na temat emocji osoby fizycznej w miejscu pracy lub instytucjach edukacyjnych”</p>
+<p class="small">wyjątek: względy medyczne lub bezpieczeństwa</p>
+</div>
+<div class="card grow in" style="--i:3;gap:16px">
+<p class="label">Motyw 18</p>
+<p class="lead">Rozpoznawanie emocji „nie obejmuje (…) stanów fizycznych, takich jak ból lub zmęczenie”</p>
+<p class="small">np. wykrywanie zmęczenia zawodowych pilotów lub kierowców</p>
+</div>
+</div>
+<p class="ct redtext fragment">Ta sama opaska: zakazana albo nie, zależnie od tego, co z niej wyczytamy.</p>
+<p class="src"><span class="k">ŹRÓDŁO</span> · <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32024R1689">Rozporządzenie (UE) 2024/1689 (AI Act), art. 5 ust. 1 lit. f i motyw 18</a></p>
+
+</section>
+
+<section id="thought" data-title="„Nikt nie może być zmuszany do ujawnienia swoich myśli”" class="dark" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">10 / 12</p></div>
+<p class="eyebrow in" style="--i:0">Międzynarodowy Pakt Praw Obywatelskich i Politycznych · art. 18</p>
+<h2 class="title in" style="--i:1">„Nikt nie może być zmuszany do ujawnienia swoich myśli”</h2>
+<p class="label in" style="--i:2">Komitet Praw Człowieka ONZ, Komentarz ogólny nr 22 (1993), pkt 3 · tłumaczenie własne</p>
+<div class="grow"></div>
+<div class="row" style="gap:40px;align-items:stretch">
+<div class="card cardred grow in" style="--i:3"><p class="lead">Wolności myśli nie wolno ograniczać: to jedno z nielicznych praw absolutnych.</p></div>
+<div class="card cardred grow in" style="--i:4"><p class="lead">Do niedawna chroniła ją też biologia: do myśli nie było technicznego dostępu.</p></div>
+</div>
+<p class="small in" style="--i:5">Spór prawników: potrzebujemy nowych „neuropraw”, czy wystarczy na nowo odczytać stare prawa, takie jak to?</p>
+<p class="src"><span class="k">ŹRÓDŁO</span> · <a href="https://docs.un.org/en/CCPR/C/21/Rev.1/Add.4">Human Rights Committee, General Comment No. 22, CCPR/C/21/Rev.1/Add.4, pkt 3</a></p>
+
+</section>
+
+<section id="close" data-title="Rozrusznik serca jako świadek" class="red" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">11 / 12</p></div>
+<div class="qrbox" style="position:absolute;left:1572px;top:652px;width:220px;display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+<p class="label right" style="white-space:nowrap">Slajdy i źródła</p>
+<img src="assets/qr.png" alt="Kod QR do slajdów: lszoszk.github.io/talks/prywatnosc-mysli" style="width:220px;height:220px;object-fit:contain;background:#FFFFFF">
+</div>
+<p class="eyebrow in" style="--i:0">Na koniec · Ohio, USA · 2017</p>
+<h2 class="title in" style="--i:1">Rozrusznik serca jako świadek</h2>
+<p class="lead in" style="--i:2;width:1380px">Mężczyzna twierdził, że w pośpiechu spakował rzeczy i uciekł z płonącego domu. Dane z jego rozrusznika serca nie pasowały do tej historii. Sąd dopuścił je jako dowód.</p>
+<p class="title fragment" style="font-style:italic;width:1400px">A jeśli zamiast rozrusznika będzie implant mózgowy?</p>
+<div class="grow"></div>
+<div class="row in" style="--i:3;width:1400px;justify-content:space-between;align-items:flex-end;border-top:1px solid #D9817B;padding:24px 0 0">
+<div class="col" style="gap:4px">
+<p class="ct">Dziękuję · dr Łukasz Szoszkiewicz</p>
+<p class="label"><a href="https://lszoszk.github.io/">lszoszk.github.io</a></p>
+</div>
+<div class="col" style="gap:4px;align-items:flex-end;width:760px">
+<p class="small right">Ekspert grupy roboczej Rady Europy ds. sztucznej inteligencji w edukacji · dyrektor ds. europejskich, The Neurorights Foundation · poglądy własne</p>
+</div>
+</div>
+<p class="src"><span class="k">ŹRÓDŁO</span> · <a href="https://www.cbsnews.com/news/pacemaker-data-court-ross-compton/">CBS News, Judge rules that pacemaker data can be used against defendant (2017)</a></p>
+
+</section>
+
+<section id="lab" data-title="Prawnik w laboratorium" data-transition="fade">
+<div class="top"><p class="label">Prywatność myśli · dodatek</p><p class="label">12 / 12</p></div>
+<div class="row" style="flex:1;gap:72px;align-items:stretch">
+<div class="col grow" style="gap:28px;justify-content:center">
+<p class="eyebrow in" style="--i:0">Fulbright · Columbia University · 2024–25</p>
+<h2 class="title in" style="--i:1">Prawnik w laboratorium</h2>
+<p class="lead in" style="--i:2">Rok wśród neurobiologów prof. Rafaela Yuste, z pytaniami prawnika o dane neuronalne.</p>
+<div class="card cardred in" style="--i:3">
+<p class="ct">Efekt: „Mental privacy” (EMBO Reports, 2025)</p>
+<p class="small">wspólny artykuł z prof. Yuste, cytowany w raporcie Sekretarza Generalnego ONZ (A/81/351, 2026)</p>
+</div>
+<div class="card in" style="--i:4">
+<p class="ct">Fulbright: rok nauki i badań w USA</p>
+<p class="small">stypendia dla absolwentów (także LL.M), doktorantów i naukowców · <a href="https://fulbright.edu.pl/">fulbright.edu.pl</a></p>
+</div>
+</div>
+<div class="col in" style="--i:2;gap:12px">
+<img src="assets/columbia-2024.jpg" alt="Selfie Łukasza Szoszkiewicza w laboratorium NeuroTechnology Center na Uniwersytecie Columbia: stoły laboratoryjne, półki z aparaturą, laptop na pierwszym planie" style="width:560px;height:690px;object-fit:cover;border:1px solid #D0CCC4">
+<p class="label">Columbia University · 1 sierpnia 2024</p>
+</div>
+</div>
+<p class="src"><span class="k">ŹRÓDŁA</span> · <a href="https://ntc.columbia.edu/">NeuroTechnology Center, Columbia University</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12287510/">Szoszkiewicz &amp; Yuste, EMBO Reports 26 (2025)</a> / <a href="https://docs.un.org/en/A/81/351">ONZ, A/81/351</a></p>
+
+</section>
+
+</main>
+<div id="hud" role="toolbar" aria-label="Nawigacja">
+<button type="button" id="prev" aria-label="Poprzedni slajd">‹</button><span id="pg"></span><button type="button" id="next" aria-label="Następny slajd">›</button>
+<button type="button" class="themeB" title="Tryb ciemny (D)">Ciemny</button>
+<button type="button" id="readB" title="Widok do czytania (R)">Czytaj</button>
+<button type="button" id="fs" title="Pełny ekran (F)">Pełny ekran</button>
+</div>
+<p id="sr" class="sr" aria-live="polite"></p>
+<script>
+(function(){
+ const root=document.documentElement, stage=document.getElementById('stage');
+ const slides=[...stage.querySelectorAll(':scope>section')];
+ slides.forEach(s=>{if(!s.classList.contains('dark')&&!s.classList.contains('red')&&!s.classList.contains('photo'))s.dataset.paper='1'});
+ const pg=document.getElementById('pg'), sr=document.getElementById('sr');
+ let i=0;
+ // theme: saved choice, else the system setting; D toggles
+ const mq=matchMedia('(prefers-color-scheme: dark)');
+ function eff(){const t=root.dataset.theme;return t==='dark'||t==='light'?t:(mq.matches?'dark':'light')}
+ function applyTheme(){const e=eff();root.dataset.eff=e;slides.forEach(s=>{if(s.dataset.paper)s.classList.toggle('dark',e==='dark')});
+  document.querySelectorAll('.themeB').forEach(b=>{b.textContent=e==='dark'?'Jasny':'Ciemny';b.title=(e==='dark'?'Tryb jasny':'Tryb ciemny')+' (D)'})}
+ function toggleTheme(){root.dataset.theme=eff()==='dark'?'light':'dark';try{localStorage.setItem('pm-theme',root.dataset.theme)}catch(e){}applyTheme()}
+ try{const t=localStorage.getItem('pm-theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+ mq.addEventListener&&mq.addEventListener('change',applyTheme);applyTheme();
+ // reading view on phones (touch screen under 900 px) or with ?read; R toggles
+ const readQ=matchMedia('(pointer: coarse) and (max-width: 900px)');
+ const reading=()=>root.classList.contains('read');
+ function setRead(r){root.classList.toggle('read',r);fit();if(!r)show(i)}
+ function fit(){if(reading()){stage.style.transform='';return}const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+ const frags=n=>[...slides[n].querySelectorAll('.fragment')];
+ function show(n,back){
+  document.querySelectorAll('video').forEach(v=>{if(!v.paused)v.pause()});
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+  frags(i).forEach(f=>f.classList.toggle('visible',!!back));
+  pg.textContent=(i+1)+' / '+slides.length;
+  sr.textContent='Slajd '+(i+1)+' z '+slides.length+': '+slides[i].dataset.title;
+  document.title=slides[i].dataset.title+' · Prywatność myśli';
+  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+ }
+ function next(){const h=frags(i).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');return}if(i<slides.length-1)show(i+1)}
+ function prev(){const v=frags(i).filter(f=>f.classList.contains('visible'));if(v.length){v[v.length-1].classList.remove('visible');return}if(i>0)show(i-1,true)}
+ // full screen (F); hidden where the browser has none, e.g. on iPhone
+ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ function toggleFS(){if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(root.requestFullscreen||root.webkitRequestFullscreen).call(root)}
+ const fsB=document.getElementById('fs');if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))fsB.hidden=true;
+ fsB.addEventListener('click',toggleFS);
+ document.getElementById('prev').addEventListener('click',prev);
+ document.getElementById('next').addEventListener('click',next);
+ document.querySelectorAll('.themeB').forEach(b=>b.addEventListener('click',toggleTheme));
+ document.getElementById('readB').addEventListener('click',()=>setRead(true));
+ document.getElementById('deckB').addEventListener('click',()=>setRead(false));
+ addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='d'||k==='D'){toggleTheme();return}
+  if(k==='r'||k==='R'){setRead(!reading());return}
+  if(reading())return;
+  if(k==='f'||k==='F'){toggleFS();return}
+  const onCtl=e.target.closest&&e.target.closest('a,button,video');
+  if(k==='ArrowRight'||k==='PageDown'||(!onCtl&&(k===' '||k==='Enter'))){next();e.preventDefault()}
+  else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}
+  else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+ });
+ stage.addEventListener('click',e=>{if(reading()||e.target.closest('a,button,video'))return;next()});
+ let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+ stage.addEventListener('touchend',e=>{if(reading()||tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)();tx=null});
+ addEventListener('resize',fit);
+ addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==i)show(n-1)});
+ const start=parseInt((location.hash||'').slice(1),10);if(start>0)i=start-1;
+ setRead(readQ.matches||/[?&]read\b/.test(location.search));
+ show(i);
+})();
+</script>
+</body>
+</html>
