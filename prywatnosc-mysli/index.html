@@ -181,14 +181,17 @@ video.clip{display:block;background:#000}
 &lt;script&gt;const _dk=()=&gt;{try{return parent.document.documentElement.dataset.eff===&#x27;dark&#x27;}catch(e){return false}};const _MUTE=()=&gt;_dk()?&#x27;#A9A59C&#x27;:&#x27;#525049&#x27;;const _RULE=()=&gt;_dk()?&#x27;#3A3D45&#x27;:&#x27;#D0CCC4&#x27;;
 
 // Simulated EEG of a person reading the slide title (illustrative, not recorded data).
-// F7 (frontal): eye-movement steps and a blink, little alpha.
-// O1 (occipital): eyes-open alpha that weakens while reading, small lambda response after each fixation.
+// Top channel (F7, frontal, labelled with an eye): eye-movement steps and a blink, little alpha.
+// Bottom channel (O1, occipital, labelled with a brain): eyes-open alpha that weakens while reading, small lambda response after each fixation.
 // Coordinates are slide px; the embed sits at slide (128,220), 1312x610 (the QR code takes the bottom-right corner).
 const W=1312,H=610,RED=&#x27;176,43,39&#x27;,OX=128,OY=220,GUT=210;
-const HEAD_Y=376,CH=[{name:&#x27;F7 · OCZY&#x27;,y:394,h:90},{name:&#x27;O1 · WZROK&#x27;,y:508,h:90}];
+const HEAD_Y=376,CH=[{name:&#x27;OCZY&#x27;,ic:&#x27;eye&#x27;,y:394,h:90},{name:&#x27;MÓZG&#x27;,ic:&#x27;brain&#x27;,y:508,h:90}];
 const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);
 const strips=CH.map(()=&gt;document.createElement(&#x27;canvas&#x27;));
 let s=1;
+// line icons in a 24-unit box, drawn 1.5x: an eye for the eye-movement channel, a brain for the occipital one
+const ICP={eye:new Path2D(&#x27;M1.5 12Q12 2.5 22.5 12Q12 21.5 1.5 12Z&#x27;),brain:new Path2D(&#x27;M8.5 5a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 4.5 4.5a3.5 3.5 0 0 1-1 6.5a3.5 3.5 0 0 1-5 3a3.5 3.5 0 0 1-5 0a3.5 3.5 0 0 1-5-3a3.5 3.5 0 0 1-1-6.5a3.5 3.5 0 0 1 4.5-4.5zM12 4.5v15M8.5 10.5q2 1 0 3M15.5 10.5q-2 1 0 3&#x27;)};
+function icon(k,X,Y){x.save();x.translate(X,Y);x.scale(1.5,1.5);x.strokeStyle=_MUTE();x.fillStyle=_MUTE();x.lineWidth=1.6;x.lineJoin=&#x27;round&#x27;;x.lineCap=&#x27;round&#x27;;x.stroke(ICP[k]);if(k===&#x27;eye&#x27;){x.beginPath();x.arc(12,12,3.4,0,7);x.fill()}x.restore()}
 function size(){const d=devicePixelRatio||1;c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);s=c.width/W;strips.forEach((st,k)=&gt;{st.width=c.width;st.height=Math.round(CH[k].h*s);});}
 addEventListener(&#x27;resize&#x27;,size);size();
 
@@ -262,7 +265,7 @@ function draw(p){
   x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
   if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
   x.textBaseline=&#x27;middle&#x27;;x.textAlign=&#x27;left&#x27;;
-  CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(W,m);x.stroke();x.fillStyle=_MUTE();x.fillText(ch.name,0,m);});
+  CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(W,m);x.stroke();icon(ch.ic,0,m-18);x.fillStyle=_MUTE();x.fillText(ch.name,50,m);});
   x.restore();
   strips.forEach((st,k)=&gt;{if(st.width&amp;&amp;st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
   x.save();x.scale(s,s);
@@ -271,7 +274,7 @@ function draw(p){
   x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
   if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
   x.textBaseline=&#x27;alphabetic&#x27;;
-  x.fillStyle=_MUTE();x.textAlign=&#x27;left&#x27;;x.fillText(&#x27;UPROSZCZONA SYMULACJA · 1,4× WOLNIEJ&#x27;,0,HEAD_Y);
+  x.fillStyle=_MUTE();x.textAlign=&#x27;left&#x27;;x.fillText(&#x27;UPROSZCZONA SYMULACJA&#x27;,0,HEAD_Y);
   const reading=p&gt;=READ0&amp;&amp;p&lt;READ1,blink=Math.abs(p-BLINK)&lt;260;
   x.fillStyle=reading||blink?&#x27;rgb(&#x27;+RED+&#x27;)&#x27;:_MUTE();x.textAlign=&#x27;right&#x27;;
   x.fillText(blink?&#x27;MRUGNIĘCIE&#x27;:reading?&#x27;CZYTANIE&#x27;:&#x27;SPOCZYNEK&#x27;,W,HEAD_Y);
@@ -369,8 +372,11 @@ else{(function loop(now){step(now);requestAnimationFrame(loop);})(performance.no
 // and an fMRI slice whose BOLD signal follows a double-gamma HRF, peaking ~5-6 s after reading.
 const W=1664,H=540,RED=&#x27;176,43,39&#x27;,OX=128,CYC=16000,SLOW=1.4,GUT=170,EW=760,SX=860,SY=150,SW=260,SH=358,PX0=1180,PX1=1664,PY0=150,PY1=360,LY=50;
 const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);let s=1;
-const CH=[{n:&#x27;F7 · OCZY&#x27;,y:150,h:100},{n:&#x27;O1 · WZROK&#x27;,y:272,h:100}];
+const CH=[{n:&#x27;OCZY&#x27;,ic:&#x27;eye&#x27;,y:150,h:100},{n:&#x27;MÓZG&#x27;,ic:&#x27;brain&#x27;,y:272,h:100}];
 const strips=CH.map(()=&gt;document.createElement(&#x27;canvas&#x27;));
+// line icons in a 24-unit box, drawn 1.5x: an eye for the eye-movement channel, a brain for the occipital one
+const ICP={eye:new Path2D(&#x27;M1.5 12Q12 2.5 22.5 12Q12 21.5 1.5 12Z&#x27;),brain:new Path2D(&#x27;M8.5 5a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 4.5 4.5a3.5 3.5 0 0 1-1 6.5a3.5 3.5 0 0 1-5 3a3.5 3.5 0 0 1-5 0a3.5 3.5 0 0 1-5-3a3.5 3.5 0 0 1-1-6.5a3.5 3.5 0 0 1 4.5-4.5zM12 4.5v15M8.5 10.5q2 1 0 3M15.5 10.5q-2 1 0 3&#x27;)};
+function icon(k,X,Y){x.save();x.translate(X,Y);x.scale(1.5,1.5);x.strokeStyle=_MUTE();x.fillStyle=_MUTE();x.lineWidth=1.6;x.lineJoin=&#x27;round&#x27;;x.lineCap=&#x27;round&#x27;;x.stroke(ICP[k]);if(k===&#x27;eye&#x27;){x.beginPath();x.arc(12,12,3.4,0,7);x.fill()}x.restore()}
 function size(){const d=devicePixelRatio||1;c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);s=c.width/W;strips.forEach((st,k)=&gt;{st.width=c.width;st.height=Math.round(CH[k].h*s)})}
 addEventListener(&#x27;resize&#x27;,size);size();
 // fixations on the sentence: [slide x, ms]; shown 1.4x slower than real time
@@ -427,14 +433,13 @@ function draw(p){
  // the reading period on both time axes
  x.fillStyle=&#x27;rgba(&#x27;+RED+&#x27;,.10)&#x27;;x.fillRect(ex(R0),CH[0].y,ex(R1)-ex(R0),CH[1].y+CH[1].h-CH[0].y);x.fillRect(bx(R0),PY0,bx(R1)-bx(R0),PY1-PY0);
  txt(&#x27;EEG · PRĄD · OD RAZU&#x27;,0,128);txt(bl?&#x27;MRUGNIĘCIE&#x27;:rd?&#x27;CZYTANIE&#x27;:&#x27;SPOCZYNEK&#x27;,EW,128,&#x27;right&#x27;,rd||bl?&#x27;rgb(&#x27;+RED+&#x27;)&#x27;:0);
- CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(EW,m);x.stroke();txt(ch.n,0,m+8)});
+ CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(EW,m);x.stroke();icon(ch.ic,0,m-18);txt(ch.n,50,m+8)});
  x.restore();
  strips.forEach((st,k)=&gt;{if(st.width&amp;&amp;st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
  x.save();x.scale(s,s);x.textBaseline=&#x27;alphabetic&#x27;;
  x.fillStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;CH.forEach((ch,k)=&gt;{if(hd[k].px!==null){x.beginPath();x.arc(hd[k].px,ch.y+hd[k].py,5,0,7);x.fill()}});
  for(let k=0;k&lt;16;k+=4){txt(k+&#x27; s&#x27;,ex(k*1000),CH[1].y+CH[1].h+34,&#x27;center&#x27;);txt(k+&#x27; s&#x27;,bx(k*1000),PY1+34,&#x27;center&#x27;)}
  txt(&#x27;milisekundy · słabo widać, skąd płynie sygnał&#x27;,0,470,&#x27;left&#x27;,0,SANS);
- txt(&#x27;UPROSZCZONA SYMULACJA, NIE POMIAR&#x27;,0,524);
  // fMRI: underlay plus thresholded activation (z &gt; 2.3), red to yellow
  txt(&#x27;FMRI · PRZEPŁYW KRWI · PO SEKUNDACH&#x27;,SX,128);txt(&#x27;t = &#x27;+(p/1000).toFixed(1).replace(&#x27;.&#x27;,&#x27;,&#x27;)+&#x27; s&#x27;,W,128,&#x27;right&#x27;);
  x.fillStyle=&#x27;#08090B&#x27;;x.fillRect(SX,SY,SW,SH);x.imageSmoothingEnabled=true;x.drawImage(ac,SX,SY,SW,SH);
@@ -453,7 +458,7 @@ addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data===&#x27;restart&#x27;)rese
 if(matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches){T0=0;last=0;step(7000)}
 else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now())}
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
-<p class="src"><span class="k">ŹRÓDŁA</span> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3073717/">Glover, Overview of functional magnetic resonance imaging (2011)</a> / <span class="k">PODKŁAD MRI</span> <a href="https://commons.wikimedia.org/wiki/File:FMRI_scan_during_working_memory_tasks.jpg">J. Graner, NICoE, domena publiczna</a> · aktywacja i EEG: symulacja</p>
+<p class="src" style="font-size:18px"><span class="k">ŹRÓDŁA</span> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3073717/">Glover, Overview of functional magnetic resonance imaging (2011)</a> / <span class="k">PODKŁAD MRI</span> <a href="https://commons.wikimedia.org/wiki/File:FMRI_scan_during_working_memory_tasks.jpg">J. Graner, NICoE, domena publiczna</a> · EEG i fMRI: uproszczona symulacja, nie pomiar</p>
 
 </section>
 
