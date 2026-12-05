@@ -119,11 +119,11 @@ video.clip{display:block;background:#000}
 .read[data-eff="dark"],.read[data-eff="dark"] body{background:#15171C}
 .read #hud{display:none}
 /* presenter clock: wall time and a pace dot, bottom left, off unless switched on */
-#clock{position:fixed;left:10px;bottom:8px;z-index:20;display:flex;align-items:center;gap:6px;font:500 15px 'JetBrains Mono',ui-monospace,monospace;color:rgba(150,150,150,.95);pointer-events:none}
+#clock{position:fixed;left:max(10px,1vh);bottom:max(8px,.9vh);z-index:20;display:flex;align-items:center;gap:max(6px,.6vh);font:500 max(15px,1.7vh) 'JetBrains Mono',ui-monospace,monospace;color:rgba(150,150,150,.85);pointer-events:none}
 #clock[hidden],#clock .slow[hidden],.read #clock{display:none!important}
-#clock .dot{width:10px;height:10px;border-radius:50%;background:rgba(150,150,150,.5)}
+#clock .dot{width:max(10px,1.2vh);height:max(10px,1.2vh);border-radius:50%;background:rgba(150,150,150,.5)}
 #clock .dot.g{background:#2F9E5B}#clock .dot.y{background:#E2B007}#clock .dot.r{background:#D6332B}
-#clock .slow{font-size:15px;line-height:1}
+#clock .slow{font-size:1em;line-height:1}
 .read #readbar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#0F0F10;color:#F2EFE8;font:500 12px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
 .read #readbar button{font-size:12px;padding:5px 8px}
 .read #stage{position:static;transform:none!important;width:auto;height:auto}
