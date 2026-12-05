@@ -103,6 +103,8 @@ body{background:#111214;font-family:'Inter',Arial,sans-serif}
 .dark .byline{border-top-color:#3A3D45}
 .dark a{text-decoration-color:#EC8A7F}
 video.clip{display:block;background:#000}
+/* keep the caption card above the full-bleed photo also when animations are off */
+.photo .over{position:relative}
 /* navigation: small icons, shown on mouse movement, faded out after a moment */
 #hud{position:fixed;right:10px;bottom:8px;display:flex;align-items:center;gap:0;z-index:20;opacity:0;transition:opacity .5s}
 #hud.show,#hud:hover,#hud:focus-within{opacity:.9}
@@ -677,6 +679,8 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
   if(i===0)setT0(null);else if(t0===null)setT0(Date.now()-PLAN[i][0]*1000);tick();
   const v=clip(i);if(v){v.dataset.played=back?'1':'';if(!back&&v.currentTime>0)v.currentTime=0}
   slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+  // EEG/fMRI animations start from the beginning whenever their slide comes up
+  slides[i].querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.postMessage('restart','*')}catch(e){}});
   frags(i).forEach(f=>f.classList.toggle('visible',!!back));
   pg.textContent=(i+1)+' / '+slides.length;
   sr.textContent='Slajd '+(i+1)+' z '+slides.length+': '+slides[i].dataset.title;
