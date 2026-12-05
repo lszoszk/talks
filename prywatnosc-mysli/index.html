@@ -118,6 +118,12 @@ video.clip{display:block;background:#000}
 .read,.read body{height:auto;overflow:auto;background:#F2EFE8}
 .read[data-eff="dark"],.read[data-eff="dark"] body{background:#15171C}
 .read #hud{display:none}
+/* presenter clock: wall time and a pace dot, bottom left, off unless switched on */
+#clock{position:fixed;left:10px;bottom:8px;z-index:20;display:flex;align-items:center;gap:6px;font:500 15px 'JetBrains Mono',ui-monospace,monospace;color:rgba(150,150,150,.95);pointer-events:none}
+#clock[hidden],#clock .slow[hidden],.read #clock{display:none!important}
+#clock .dot{width:10px;height:10px;border-radius:50%;background:rgba(150,150,150,.5)}
+#clock .dot.g{background:#2F9E5B}#clock .dot.y{background:#E2B007}#clock .dot.r{background:#D6332B}
+#clock .slow{font-size:15px;line-height:1}
 .read #readbar{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#0F0F10;color:#F2EFE8;font:500 12px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
 .read #readbar button{font-size:12px;padding:5px 8px}
 .read #stage{position:static;transform:none!important;width:auto;height:auto}
@@ -347,7 +353,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop);})(performance.no
 <img src="assets/macierz-utah.jpg" alt="Rysunek techniczny macierzy Utah: siatka igłowych mikroelektrod" style="width:316px;height:230px;object-fit:contain;background:#FBFAF6;border:1px solid #D0CCC4">
 <p class="label">Kliniczne, inwazyjne</p>
 <p class="ct">Implanty</p>
-<p class="small">prąd · prosto z neuronów</p>
+<p class="small">prąd · elektrody w mózgu</p>
 </div>
 </div>
 <div class="row in" style="--i:7;justify-content:space-between;border-top:2px solid #B02B27;padding:12px 0 0">
@@ -625,6 +631,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 <button type="button" id="readB" aria-label="Widok do czytania" title="Widok do czytania (R)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
 <button type="button" id="fs" aria-label="Pełny ekran" title="Pełny ekran (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
 </div>
+<div id="clock" hidden aria-hidden="true"><span class="dot"></span><span class="t"></span><span class="slow" hidden title="Za szybko: zwolnij">🐢</span></div>
 <p id="sr" class="sr" aria-live="polite"></p>
 <script>
 (function(){
@@ -633,6 +640,21 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
  slides.forEach(s=>{if(!s.classList.contains('dark')&&!s.classList.contains('red')&&!s.classList.contains('photo'))s.dataset.paper='1'});
  const pg=document.getElementById('pg'), sr=document.getElementById('sr');
  let i=0;
+ // presenter clock (hidden for viewers; ?czas or T switches it on, remembered in this browser).
+ // The talk clock starts when leaving slide 1, as if on schedule; going back to slide 1 resets it.
+ // Pace against the times in the speaker notes: green on time (up to 59 s late), yellow 1-3 min late,
+ // red over 3 min late, a turtle when a minute or more ahead.
+ const PLAN=[[0, 45], [45, 135], [135, 195], [195, 270], [270, 330], [330, 405], [405, 480], [480, 585], [585, 660], [660, 750], [750, 870], [870, 960]],ck=document.getElementById('clock'),ckT=ck.querySelector('.t'),ckD=ck.querySelector('.dot'),ckS=ck.querySelector('.slow');
+ let t0=null,ckOn=false;
+ try{const v=JSON.parse(localStorage.getItem('pm-t0')||'null');if(v&&Date.now()-v<60*60e3)t0=v;ckOn=localStorage.getItem('pm-clock')==='1'}catch(e){}
+ function setT0(v){t0=v;try{v===null?localStorage.removeItem('pm-t0'):localStorage.setItem('pm-t0',JSON.stringify(v))}catch(e){}}
+ function setClock(on){ckOn=on;ck.hidden=!on;try{localStorage.setItem('pm-clock',on?'1':'0')}catch(e){}tick()}
+ function tick(){
+  if(!ckOn)return;const d=new Date();ckT.textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+  let c='',slow=false;
+  if(t0!==null&&i>0){const e=(Date.now()-t0)/1000,late=e-PLAN[i][1],early=PLAN[i][0]-e;c=late>180?'r':late>=60?'y':'g';slow=early>=60}
+  ckD.className='dot '+c;ckS.hidden=!slow}
+ setInterval(tick,1000);
  // theme: saved choice, else the system setting; D toggles
  const mq=matchMedia('(prefers-color-scheme: dark)');
  function eff(){const t=root.dataset.theme;return t==='dark'||t==='light'?t:(mq.matches?'dark':'light')}
@@ -652,6 +674,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
  function show(n,back){
   document.querySelectorAll('video').forEach(v=>{if(!v.paused)v.pause()});
   i=Math.max(0,Math.min(slides.length-1,n));
+  if(i===0)setT0(null);else if(t0===null)setT0(Date.now()-PLAN[i][0]*1000);tick();
   const v=clip(i);if(v){v.dataset.played=back?'1':'';if(!back&&v.currentTime>0)v.currentTime=0}
   slides.forEach((s,j)=>s.classList.toggle('on',j===i));
   frags(i).forEach(f=>f.classList.toggle('visible',!!back));
@@ -681,6 +704,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
   if(k==='r'||k==='R'){setRead(!reading());return}
   if(reading())return;
   if(k==='f'||k==='F'){toggleFS();return}
+  if(k==='t'||k==='T'){setClock(!ckOn);return}
   const onCtl=e.target.closest&&e.target.closest('a,button,video');
   // clickers usually send PageDown/PageUp, some send the arrow keys
   if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||(!onCtl&&(k===' '||k==='Enter'))){next();e.preventDefault()}
@@ -697,6 +721,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
  addEventListener('resize',fit);
  addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==i)show(n-1)});
  const start=parseInt((location.hash||'').slice(1),10);if(start>0)i=start-1;
+ setClock(ckOn||/[?&]czas\b/.test(location.search));
  setRead(readQ.matches||/[?&]read\b/.test(location.search));
  show(i);
 })();
