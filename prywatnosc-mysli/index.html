@@ -471,7 +471,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="video" data-title="Film" class="dark" data-transition="fade" style="padding:56px 200px 120px;align-items:center">
-<video class="clip" src="assets/neuralink-fragment.mp4" poster="assets/neuralink-kadr.jpg" controls playsinline preload="none" aria-label="Fragment filmu Neuralink z polskimi napisami: po lewej wizualizacja sygnałów z implantu, po prawej pacjent i jego żona na wideorozmowie; na ekranie pojawia się napis I love you" style="--i:0;width:1520px;height:855px;object-fit:cover;border:1px solid #3A3D45"></video>
+<video class="clip" data-start="click" src="assets/neuralink-fragment.mp4" poster="assets/neuralink-kadr.jpg" controls playsinline preload="auto" aria-label="Fragment filmu Neuralink z polskimi napisami: po lewej wizualizacja sygnałów z implantu, po prawej pacjent i jego żona na wideorozmowie; na ekranie pojawia się napis I love you" style="--i:0;width:1520px;height:855px;object-fit:cover;border:1px solid #3A3D45"></video>
 <p class="src"><span class="k">FILM</span> · Neuralink, „Speaking With The Mind”, fragment 6:08–6:40, napisy: tłum. własne · materiał promocyjny firmy, nie publikacja naukowa · <a href="https://www.youtube.com/watch?v=_j806JHhCRo">całość na YouTube (18.09.2026)</a> / <a href="https://clinicaltrials.gov/study/NCT07224256">rejestr badania VOICE, NCT07224256</a></p>
 
 </section>
@@ -642,9 +642,12 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
  function setRead(r){root.classList.toggle('read',r);fit();if(!r)show(i)}
  function fit(){if(reading()){stage.style.transform='';return}const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
  const frags=n=>[...slides[n].querySelectorAll('.fragment')];
+ // a video marked "start on click" is one step: the next press (clicker, arrow, click) starts it
+ const clip=n=>slides[n].querySelector('video[data-start="click"]');
  function show(n,back){
   document.querySelectorAll('video').forEach(v=>{if(!v.paused)v.pause()});
   i=Math.max(0,Math.min(slides.length-1,n));
+  const v=clip(i);if(v){v.dataset.played=back?'1':'';if(!back&&v.currentTime>0)v.currentTime=0}
   slides.forEach((s,j)=>s.classList.toggle('on',j===i));
   frags(i).forEach(f=>f.classList.toggle('visible',!!back));
   pg.textContent=(i+1)+' / '+slides.length;
@@ -652,8 +655,10 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
   document.title=slides[i].dataset.title+' · Prywatność myśli';
   if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
  }
- function next(){const h=frags(i).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');return}if(i<slides.length-1)show(i+1)}
- function prev(){const v=frags(i).filter(f=>f.classList.contains('visible'));if(v.length){v[v.length-1].classList.remove('visible');return}if(i>0)show(i-1,true)}
+ function next(){const c=clip(i);if(c&&!c.dataset.played){c.dataset.played='1';c.play().catch(()=>{});return}
+  const h=frags(i).find(f=>!f.classList.contains('visible'));if(h){h.classList.add('visible');return}if(i<slides.length-1)show(i+1)}
+ function prev(){const v=frags(i).filter(f=>f.classList.contains('visible'));if(v.length){v[v.length-1].classList.remove('visible');return}
+  const c=clip(i);if(c&&c.dataset.played){c.dataset.played='';c.pause();c.currentTime=0;return}if(i>0)show(i-1,true)}
  // full screen (F); hidden where the browser has none, e.g. on iPhone
  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
  function toggleFS(){if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(root.requestFullscreen||root.webkitRequestFullscreen).call(root)}
@@ -672,8 +677,9 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
   if(reading())return;
   if(k==='f'||k==='F'){toggleFS();return}
   const onCtl=e.target.closest&&e.target.closest('a,button,video');
-  if(k==='ArrowRight'||k==='PageDown'||(!onCtl&&(k===' '||k==='Enter'))){next();e.preventDefault()}
-  else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}
+  // clickers usually send PageDown/PageUp, some send the arrow keys
+  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||(!onCtl&&(k===' '||k==='Enter'))){next();e.preventDefault()}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){prev();e.preventDefault()}
   else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
  });
  stage.addEventListener('click',e=>{if(reading()||e.target.closest('a,button,video'))return;next()});
