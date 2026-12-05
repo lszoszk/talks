@@ -143,6 +143,7 @@ video.clip{display:block;background:#000}
 .read .small,.read .src{font-size:13px!important}
 .read .row{flex-direction:column!important;gap:14px!important;align-items:stretch!important}
 .read [style*="width:"]{width:auto!important}
+.embed>canvas{position:absolute;left:0;top:0;width:100%!important;height:100%!important;display:block}
 .read .col,.read .grow{flex:none!important}
 .read img,.read video.clip{width:100%!important;height:auto!important;max-width:100%}
 .read .src{position:static!important;width:auto!important}
@@ -150,8 +151,8 @@ video.clip{display:block;background:#000}
 .read .bleed{position:static!important;width:100%!important;height:auto!important}
 .read .over{width:auto!important;padding:16px!important}
 .read .card{padding:16px!important}
-.read .qrbox,.read #cover iframe.embed{display:none!important}
-.read iframe.embed{position:static!important;width:100%!important;height:auto!important;aspect-ratio:772/380}
+.read .qrbox,.read #cover .embed{display:none!important}
+.read .embed{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:var(--ar)}
 .read .embedspace{display:none}
 .read .byline{flex-direction:column;align-items:flex-start;gap:8px}
 .read .aff{align-items:flex-start}
@@ -184,48 +185,47 @@ video.clip{display:block;background:#000}
 <p class="name">dr Łukasz Szoszkiewicz</p>
 <div class="aff"><p class="label right">Wydział Prawa i Administracji UAM</p><p class="label right"><a href="https://neuroscience.amu.edu.pl/">Centrum Neuronauki Poznawczej</a> UAM</p></div>
 </div>
-<iframe class="embed" style="position:absolute;left:128px;top:220px;width:1312px;height:610px;border:0;background:transparent" aria-hidden="true" tabindex="-1" title="Symulacja zapisu EEG" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%;height:100%}&lt;/style&gt;
-&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;
-&lt;script&gt;const _dk=()=&gt;{try{return parent.document.documentElement.dataset.eff===&#x27;dark&#x27;}catch(e){return false}};const _MUTE=()=&gt;_dk()?&#x27;#A9A59C&#x27;:&#x27;#525049&#x27;;const _RULE=()=&gt;_dk()?&#x27;#3A3D45&#x27;:&#x27;#D0CCC4&#x27;;
+<div class="embed" style="position:absolute;left:128px;top:220px;width:1312px;height:610px;--ar:1312/610" aria-hidden="true"><canvas style="display:block;width:100%;height:100%"></canvas><script>(function(){const _dk=()=>{try{return parent.document.documentElement.dataset.eff==='dark'}catch(e){return false}};const _MUTE=()=>_dk()?'#A9A59C':'#525049';const _RULE=()=>_dk()?'#3A3D45':'#D0CCC4';
+const __cv=document.currentScript.previousElementSibling,__box=__cv.parentElement,__W=1312,__H=610;const __vis=()=>__box.getClientRects().length>0;const __iw=()=>__vis()?__W:0,__ih=()=>__vis()?__H:0;const __dpr=()=>(window.devicePixelRatio||1)*((__box.getBoundingClientRect().width/__W)||1);const __hs={};function __on(t,f){(__hs[t]=__hs[t]||[]).push(f)}window.addEventListener('resize',()=>(__hs.resize||[]).forEach(f=>f()));__box.__restart=()=>(__hs.message||[]).forEach(f=>f({data:'restart'}));
 
 // Simulated EEG of a person reading the slide title (illustrative, not recorded data).
 // Top channel (F7, frontal, labelled with an eye): eye-movement steps and a blink, little alpha.
 // Bottom channel (O1, occipital, labelled with a brain): eyes-open alpha that weakens while reading, small lambda response after each fixation.
 // Coordinates are slide px; the embed sits at slide (128,220), 1312x610 (the QR code takes the bottom-right corner).
-const W=1312,H=610,RED=&#x27;176,43,39&#x27;,OX=128,OY=220,GUT=210;
-const HEAD_Y=376,CH=[{name:&#x27;OCZY&#x27;,ic:&#x27;eye&#x27;,y:394,h:90},{name:&#x27;MÓZG&#x27;,ic:&#x27;brain&#x27;,y:508,h:90}];
-const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);
-const strips=CH.map(()=&gt;document.createElement(&#x27;canvas&#x27;));
+const W=1312,H=610,RED='176,43,39',OX=128,OY=220,GUT=210;
+const HEAD_Y=376,CH=[{name:'OCZY',ic:'eye',y:394,h:90},{name:'MÓZG',ic:'brain',y:508,h:90}];
+const c=__cv,x=c.getContext('2d');
+const strips=CH.map(()=>document.createElement('canvas'));
 let s=1;
 // line icons in a 24-unit box, drawn 1.5x: an eye for the eye-movement channel, a brain for the occipital one
-const ICP={eye:new Path2D(&#x27;M1.5 12Q12 2.5 22.5 12Q12 21.5 1.5 12Z&#x27;),brain:new Path2D(&#x27;M8.5 5a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 4.5 4.5a3.5 3.5 0 0 1-1 6.5a3.5 3.5 0 0 1-5 3a3.5 3.5 0 0 1-5 0a3.5 3.5 0 0 1-5-3a3.5 3.5 0 0 1-1-6.5a3.5 3.5 0 0 1 4.5-4.5zM12 4.5v15M8.5 10.5q2 1 0 3M15.5 10.5q-2 1 0 3&#x27;)};
-function icon(k,X,Y){x.save();x.translate(X,Y);x.scale(1.5,1.5);x.strokeStyle=_MUTE();x.fillStyle=_MUTE();x.lineWidth=1.6;x.lineJoin=&#x27;round&#x27;;x.lineCap=&#x27;round&#x27;;x.stroke(ICP[k]);if(k===&#x27;eye&#x27;){x.beginPath();x.arc(12,12,3.4,0,7);x.fill()}x.restore()}
-function size(){const d=devicePixelRatio||1;c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);s=c.width/W;strips.forEach((st,k)=&gt;{st.width=c.width;st.height=Math.round(CH[k].h*s);});}
-addEventListener(&#x27;resize&#x27;,size);size();
+const ICP={eye:new Path2D('M1.5 12Q12 2.5 22.5 12Q12 21.5 1.5 12Z'),brain:new Path2D('M8.5 5a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 4.5 4.5a3.5 3.5 0 0 1-1 6.5a3.5 3.5 0 0 1-5 3a3.5 3.5 0 0 1-5 0a3.5 3.5 0 0 1-5-3a3.5 3.5 0 0 1-1-6.5a3.5 3.5 0 0 1 4.5-4.5zM12 4.5v15M8.5 10.5q2 1 0 3M15.5 10.5q-2 1 0 3')};
+function icon(k,X,Y){x.save();x.translate(X,Y);x.scale(1.5,1.5);x.strokeStyle=_MUTE();x.fillStyle=_MUTE();x.lineWidth=1.6;x.lineJoin='round';x.lineCap='round';x.stroke(ICP[k]);if(k==='eye'){x.beginPath();x.arc(12,12,3.4,0,7);x.fill()}x.restore()}
+function size(){const d=__dpr()||1;c.width=Math.round(__iw()*d);c.height=Math.round(__ih()*d);s=c.width/W;strips.forEach((st,k)=>{st.width=c.width;st.height=Math.round(CH[k].h*s);});}
+__on('resize',size);size();
 
-// fixations on the title: [slide x, line, duration ms]; &quot;w&quot; is skipped,
-// refixations on &quot;Prywatność&quot; and &quot;neurotechnologii&quot;; shown 1.4x slower than real time
+// fixations on the title: [slide x, line, duration ms]; "w" is skipped,
+// refixations on "Prywatność" and "neurotechnologii"; shown 1.4x slower than real time
 const L1=329-OY,L2=477-OY,SLOW=1.4;
 const FIX=[[300,L1,250],[560,L1,180],[860,L1,240],[215,L2,220],[500,L2,260],[885,L2,200],[1170,L2,250],[1390,L2,190]];
 const REST1=2200,REST2=2600,BLINK_AT=900;
 const ev=[];let t=REST1;
-FIX.forEach((f,i)=&gt;{const fx=f[0]-OX;let sac=0;if(i){const dx=fx-ev[i-1].x;sac=(Math.abs(dx)&gt;700?50:30)*SLOW;ev[i-1].dxNext=dx;}t+=sac;ev.push({t0:t,t1:t+f[2]*SLOW,x:fx,y:f[1],r:16+f[2]/10});t+=f[2]*SLOW;});
+FIX.forEach((f,i)=>{const fx=f[0]-OX;let sac=0;if(i){const dx=fx-ev[i-1].x;sac=(Math.abs(dx)>700?50:30)*SLOW;ev[i-1].dxNext=dx;}t+=sac;ev.push({t0:t,t1:t+f[2]*SLOW,x:fx,y:f[1],r:16+f[2]/10});t+=f[2]*SLOW;});
 const READ0=REST1,READ1=t,CYCLE=t+REST2,BLINK=READ1+BLINK_AT;
 
 // background: 1/f-like noise as a sum of AR(1) processes with octave-spaced time constants
-const AR=[.99,.95,.8,.55,.3],NORM=AR.map(a=&gt;Math.sqrt(1-a*a)/.2887),WN=.19;
+const AR=[.99,.95,.8,.55,.3],NORM=AR.map(a=>Math.sqrt(1-a*a)/.2887),WN=.19;
 let A=1,eog=0,T0=performance.now(),last=0,lastP=0,seed=7;
-const bg=[AR.map(()=&gt;0),AR.map(()=&gt;0)];
+const bg=[AR.map(()=>0),AR.map(()=>0)];
 function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5;}
 function g(d,sd){return Math.exp(-d*d/(2*sd*sd));}
-function pink(st){let v=0;for(let k=0;k&lt;AR.length;k++){st[k]=AR[k]*st[k]+rnd();v+=WN*st[k]*NORM[k];}return v;}
+function pink(st){let v=0;for(let k=0;k<AR.length;k++){st[k]=AR[k]*st[k]+rnd();v+=WN*st[k]*NORM[k];}return v;}
 function sample(T,p,dt){
-  const reading=p&gt;=READ0&amp;&amp;p&lt;READ1;
+  const reading=p>=READ0&&p<READ1;
   A+=((reading?.5:1)-A)*(1-Math.exp(-dt/300));
   eog*=Math.exp(-dt/1200);
   let lam=0;
   for(const e of ev){
-    if(e.dxNext!==undefined&amp;&amp;lastP&lt;e.t1&amp;&amp;p&gt;=e.t1)eog+=-e.dxNext/420;
+    if(e.dxNext!==undefined&&lastP<e.t1&&p>=e.t1)eog+=-e.dxNext/420;
     lam+=.35*g(p-e.t0-90,22);
   }
   const ts=T/1000;
@@ -237,16 +237,16 @@ function sample(T,p,dt){
           1.25*A*env*al+lam+.25*bl+pink(bg[1])];
 }
 
-const head=CH.map(()=&gt;({x:0,y:0,px:null,py:null}));
-function step(now){if(!c.width||c.width!==Math.round(innerWidth*(devicePixelRatio||1)))size();if(!c.width)return;
+const head=CH.map(()=>({x:0,y:0,px:null,py:null}));
+function step(now){if(!c.width||c.width!==Math.round(__iw()*(__dpr()||1)))size();if(!c.width)return;
   const T=now-T0,dt=4;
-  for(let tt=last;tt&lt;T;tt+=dt){
+  for(let tt=last;tt<T;tt+=dt){
     const p=tt%CYCLE;
-    if(p&lt;lastP)head.forEach(h=&gt;h.px=null);
+    if(p<lastP)head.forEach(h=>h.px=null);
     const v=sample(tt,p,dt),px=GUT+p/CYCLE*(W-GUT);
-    CH.forEach((ch,k)=&gt;{
-      const h=head[k],sx=strips[k].getContext(&#x27;2d&#x27;),py=Math.max(3,Math.min(ch.h-3,ch.h/2-v[k]*15.5));
-      if(h.px!==null&amp;&amp;px&gt;h.px){sx.strokeStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;sx.lineWidth=2.2*s;sx.lineJoin=&#x27;round&#x27;;sx.beginPath();sx.moveTo(h.px*s,h.py*s);sx.lineTo(px*s,py*s);sx.stroke();}
+    CH.forEach((ch,k)=>{
+      const h=head[k],sx=strips[k].getContext('2d'),py=Math.max(3,Math.min(ch.h-3,ch.h/2-v[k]*15.5));
+      if(h.px!==null&&px>h.px){sx.strokeStyle='rgb('+RED+')';sx.lineWidth=2.2*s;sx.lineJoin='round';sx.beginPath();sx.moveTo(h.px*s,h.py*s);sx.lineTo(px*s,py*s);sx.stroke();}
       sx.clearRect((px+3)*s,0,24*s,strips[k].height);
       h.px=px;h.py=py;h.x=px;h.y=py;
     });
@@ -257,48 +257,49 @@ function step(now){if(!c.width||c.width!==Math.round(innerWidth*(devicePixelRati
 function draw(p){
   x.clearRect(0,0,c.width,c.height);
   x.save();x.scale(s,s);
-  const fade=p&lt;READ1?1:Math.max(0,1-(p-READ1)/1200);
-  if(p&gt;=READ0&amp;&amp;fade&gt;0){
+  const fade=p<READ1?1:Math.max(0,1-(p-READ1)/1200);
+  if(p>=READ0&&fade>0){
     let prev=null;
     for(const e of ev){
-      if(p&lt;e.t0)break;
-      const cur=p&lt;e.t1&amp;&amp;p&lt;READ1,grow=cur?.55+.45*Math.min(1,(p-e.t0)/(e.t1-e.t0)):1;
-      if(prev){x.strokeStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+(.45*fade)+&#x27;)&#x27;;x.lineWidth=1.5;x.beginPath();x.moveTo(prev.x,prev.y);x.lineTo(e.x,e.y);x.stroke();}
-      x.fillStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+((cur?.22:.12)*fade)+&#x27;)&#x27;;
-      x.strokeStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+((cur?.9:.45)*fade)+&#x27;)&#x27;;x.lineWidth=cur?2.5:1.5;
+      if(p<e.t0)break;
+      const cur=p<e.t1&&p<READ1,grow=cur?.55+.45*Math.min(1,(p-e.t0)/(e.t1-e.t0)):1;
+      if(prev){x.strokeStyle='rgba('+RED+','+(.45*fade)+')';x.lineWidth=1.5;x.beginPath();x.moveTo(prev.x,prev.y);x.lineTo(e.x,e.y);x.stroke();}
+      x.fillStyle='rgba('+RED+','+((cur?.22:.12)*fade)+')';
+      x.strokeStyle='rgba('+RED+','+((cur?.9:.45)*fade)+')';x.lineWidth=cur?2.5:1.5;
       x.beginPath();x.arc(e.x,e.y,e.r*grow,0,7);x.fill();x.stroke();
       prev=e;
     }
   }
-  x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
-  if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
-  x.textBaseline=&#x27;middle&#x27;;x.textAlign=&#x27;left&#x27;;
-  CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(W,m);x.stroke();icon(ch.ic,0,m-18);x.fillStyle=_MUTE();x.fillText(ch.name,50,m);});
+  x.font='500 24px ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+  if('letterSpacing' in x)x.letterSpacing='3px';
+  x.textBaseline='middle';x.textAlign='left';
+  CH.forEach(ch=>{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(W,m);x.stroke();icon(ch.ic,0,m-18);x.fillStyle=_MUTE();x.fillText(ch.name,50,m);});
   x.restore();
-  strips.forEach((st,k)=&gt;{if(st.width&amp;&amp;st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
+  strips.forEach((st,k)=>{if(st.width&&st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
   x.save();x.scale(s,s);
-  x.fillStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;
-  CH.forEach((ch,k)=&gt;{x.beginPath();x.arc(head[k].x,ch.y+head[k].y,5,0,7);x.fill();});
-  x.font=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;;
-  if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=&#x27;3px&#x27;;
-  x.textBaseline=&#x27;alphabetic&#x27;;
-  x.fillStyle=_MUTE();x.textAlign=&#x27;left&#x27;;x.fillText(&#x27;UPROSZCZONA SYMULACJA&#x27;,0,HEAD_Y);
-  const reading=p&gt;=READ0&amp;&amp;p&lt;READ1,blink=Math.abs(p-BLINK)&lt;260;
-  x.fillStyle=reading||blink?&#x27;rgb(&#x27;+RED+&#x27;)&#x27;:_MUTE();x.textAlign=&#x27;right&#x27;;
-  x.fillText(blink?&#x27;MRUGNIĘCIE&#x27;:reading?&#x27;CZYTANIE&#x27;:&#x27;SPOCZYNEK&#x27;,W,HEAD_Y);
+  x.fillStyle='rgb('+RED+')';
+  CH.forEach((ch,k)=>{x.beginPath();x.arc(head[k].x,ch.y+head[k].y,5,0,7);x.fill();});
+  x.font='500 24px ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+  if('letterSpacing' in x)x.letterSpacing='3px';
+  x.textBaseline='alphabetic';
+  x.fillStyle=_MUTE();x.textAlign='left';x.fillText('UPROSZCZONA SYMULACJA',0,HEAD_Y);
+  const reading=p>=READ0&&p<READ1,blink=Math.abs(p-BLINK)<260;
+  x.fillStyle=reading||blink?'rgb('+RED+')':_MUTE();x.textAlign='right';
+  x.fillText(blink?'MRUGNIĘCIE':reading?'CZYTANIE':'SPOCZYNEK',W,HEAD_Y);
   x.restore();
 }
 
-function reset(){T0=performance.now();last=0;lastP=0;eog=0;A=1;bg.forEach(st=&gt;st.fill(0));head.forEach(h=&gt;h.px=null);strips.forEach(st=&gt;st.getContext(&#x27;2d&#x27;).clearRect(0,0,st.width,st.height));}
-addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data===&#x27;restart&#x27;)reset();});
-if(matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches){T0=0;last=0;step(CYCLE-1);draw(READ1-1);}
+function reset(){T0=performance.now();last=0;lastP=0;eog=0;A=1;bg.forEach(st=>st.fill(0));head.forEach(h=>h.px=null);strips.forEach(st=>st.getContext('2d').clearRect(0,0,st.width,st.height));}
+__on('message',e=>{if(e.data==='restart')reset();});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){T0=0;last=0;step(CYCLE-1);draw(READ1-1);}
 else{(function loop(now){step(now);requestAnimationFrame(loop);})(performance.now());}
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+
+__box.__still=()=>{size();T0=0;last=0;step(CYCLE-1);draw(READ1-1);};})();</script></div>
 
 </section>
 
 <section id="hook" data-title="Film" class="dark" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">02 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">02 / 12</p></div>
 <p class="eyebrow">Columbia University · Nowy Jork · lato 2024</p>
 <div class="row" style="gap:64px;align-items:center">
 <video class="clip" data-start="auto" muted src="assets/columbia-2024.mp4" poster="assets/columbia-2024-kadr.jpg" controls playsinline preload="auto" aria-label="Plac przed Low Library na Uniwersytecie Columbia, lato 2024: postać w żółtej masce superbohatera i czerwono-czarnych legginsach skacze między przechodniami" style="width:1100px;height:620px;object-fit:cover;border:1px solid #3A3D45"></video>
@@ -308,111 +309,111 @@ else{(function loop(now){step(now);requestAnimationFrame(loop);})(performance.no
 </section>
 
 <section id="modalities" data-title="Jak wygląda zapis aktywności mózgu?" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">03 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">03 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Dane neuronalne</p>
 <h2 class="title in" style="--i:1">Jak wygląda zapis aktywności mózgu?</h2>
 <p class="h64" style="white-space:nowrap">Prywatność myśli: prawa człowieka w epoce neurotechnologii</p>
-<iframe class="embed" style="position:absolute;left:128px;top:380px;width:1664px;height:540px;border:0;background:transparent" aria-hidden="true" tabindex="-1" title="Symulacja zapisu EEG" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%;height:100%}&lt;/style&gt;
-&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;
-&lt;script&gt;const _dk=()=&gt;{try{return parent.document.documentElement.dataset.eff===&#x27;dark&#x27;}catch(e){return false}};const _MUTE=()=&gt;_dk()?&#x27;#A9A59C&#x27;:&#x27;#525049&#x27;;const _RULE=()=&gt;_dk()?&#x27;#3A3D45&#x27;:&#x27;#D0CCC4&#x27;;
+<div class="embed" style="position:absolute;left:128px;top:380px;width:1664px;height:540px;--ar:1664/540" aria-hidden="true"><canvas style="display:block;width:100%;height:100%"></canvas><script>(function(){const _dk=()=>{try{return parent.document.documentElement.dataset.eff==='dark'}catch(e){return false}};const _MUTE=()=>_dk()?'#A9A59C':'#525049';const _RULE=()=>_dk()?'#3A3D45':'#D0CCC4';
+const __cv=document.currentScript.previousElementSibling,__box=__cv.parentElement,__W=1664,__H=540;const __vis=()=>__box.getClientRects().length>0;const __iw=()=>__vis()?__W:0,__ih=()=>__vis()?__H:0;const __dpr=()=>(window.devicePixelRatio||1)*((__box.getBoundingClientRect().width/__W)||1);const __hs={};function __on(t,f){(__hs[t]=__hs[t]||[]).push(f)}window.addEventListener('resize',()=>(__hs.resize||[]).forEach(f=>f()));__box.__restart=()=>(__hs.message||[]).forEach(f=>f({data:'restart'}));
 
 // One clock drives everything (illustrative simulation, not recorded data):
 // eye fixations on the sentence above, a two-channel EEG that reacts at once,
 // and an fMRI slice whose BOLD signal follows a double-gamma HRF, peaking ~5-6 s after reading.
-const W=1664,H=540,RED=&#x27;176,43,39&#x27;,OX=128,CYC=16000,SLOW=1.4,GUT=170,EW=760,SX=860,SY=150,SW=260,SH=358,PX0=1180,PX1=1664,PY0=150,PY1=360,LY=50;
-const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;);let s=1;
-const CH=[{n:&#x27;OCZY&#x27;,ic:&#x27;eye&#x27;,y:150,h:100},{n:&#x27;MÓZG&#x27;,ic:&#x27;brain&#x27;,y:272,h:100}];
-const strips=CH.map(()=&gt;document.createElement(&#x27;canvas&#x27;));
+const W=1664,H=540,RED='176,43,39',OX=128,CYC=16000,SLOW=1.4,GUT=170,EW=760,SX=860,SY=150,SW=260,SH=358,PX0=1180,PX1=1664,PY0=150,PY1=360,LY=50;
+const c=__cv,x=c.getContext('2d');let s=1;
+const CH=[{n:'OCZY',ic:'eye',y:150,h:100},{n:'MÓZG',ic:'brain',y:272,h:100}];
+const strips=CH.map(()=>document.createElement('canvas'));
 // line icons in a 24-unit box, drawn 1.5x: an eye for the eye-movement channel, a brain for the occipital one
-const ICP={eye:new Path2D(&#x27;M1.5 12Q12 2.5 22.5 12Q12 21.5 1.5 12Z&#x27;),brain:new Path2D(&#x27;M8.5 5a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 4.5 4.5a3.5 3.5 0 0 1-1 6.5a3.5 3.5 0 0 1-5 3a3.5 3.5 0 0 1-5 0a3.5 3.5 0 0 1-5-3a3.5 3.5 0 0 1-1-6.5a3.5 3.5 0 0 1 4.5-4.5zM12 4.5v15M8.5 10.5q2 1 0 3M15.5 10.5q-2 1 0 3&#x27;)};
-function icon(k,X,Y){x.save();x.translate(X,Y);x.scale(1.5,1.5);x.strokeStyle=_MUTE();x.fillStyle=_MUTE();x.lineWidth=1.6;x.lineJoin=&#x27;round&#x27;;x.lineCap=&#x27;round&#x27;;x.stroke(ICP[k]);if(k===&#x27;eye&#x27;){x.beginPath();x.arc(12,12,3.4,0,7);x.fill()}x.restore()}
-function size(){const d=devicePixelRatio||1;c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);s=c.width/W;strips.forEach((st,k)=&gt;{st.width=c.width;st.height=Math.round(CH[k].h*s)})}
-addEventListener(&#x27;resize&#x27;,size);size();
+const ICP={eye:new Path2D('M1.5 12Q12 2.5 22.5 12Q12 21.5 1.5 12Z'),brain:new Path2D('M8.5 5a3.5 3.5 0 0 1 7 0a3.5 3.5 0 0 1 4.5 4.5a3.5 3.5 0 0 1-1 6.5a3.5 3.5 0 0 1-5 3a3.5 3.5 0 0 1-5 0a3.5 3.5 0 0 1-5-3a3.5 3.5 0 0 1-1-6.5a3.5 3.5 0 0 1 4.5-4.5zM12 4.5v15M8.5 10.5q2 1 0 3M15.5 10.5q-2 1 0 3')};
+function icon(k,X,Y){x.save();x.translate(X,Y);x.scale(1.5,1.5);x.strokeStyle=_MUTE();x.fillStyle=_MUTE();x.lineWidth=1.6;x.lineJoin='round';x.lineCap='round';x.stroke(ICP[k]);if(k==='eye'){x.beginPath();x.arc(12,12,3.4,0,7);x.fill()}x.restore()}
+function size(){const d=__dpr()||1;c.width=Math.round(__iw()*d);c.height=Math.round(__ih()*d);s=c.width/W;strips.forEach((st,k)=>{st.width=c.width;st.height=Math.round(CH[k].h*s)})}
+__on('resize',size);size();
 // fixations on the sentence: [slide x, ms]; shown 1.4x slower than real time
 const FIX=[[230,250],[330,180],[455,240],[600,220],[790,260],[1025,200],[1200,250],[1390,190]];
 const ev=[];let t=1500;
-FIX.forEach((f,i)=&gt;{const fx=f[0]-OX;if(i){t+=30*SLOW;ev[i-1].dx=fx-ev[i-1].x}ev.push({t0:t,t1:t+f[1]*SLOW,x:fx,r:14+f[1]/12});t+=f[1]*SLOW});
+FIX.forEach((f,i)=>{const fx=f[0]-OX;if(i){t+=30*SLOW;ev[i-1].dx=fx-ev[i-1].x}ev.push({t0:t,t1:t+f[1]*SLOW,x:fx,r:14+f[1]/12});t+=f[1]*SLOW});
 const R0=1500,R1=t,BL=R1+900;
 // BOLD: reading boxcar convolved with a double-gamma HRF, folded over two cycles, 50 ms steps
 const N=CYC/50,bold=new Float32Array(N);
-{const h=k=&gt;{const u=k*.05;return u**5*Math.exp(-u)/120-u**15*Math.exp(-u)/7846046208000};let m=0;
- for(let i=0;i&lt;N;i++){let v=0;for(const off of[0,N])for(let k=R0/50|0;k&lt;R1/50;k++){const d=i+off-k;if(d&gt;0&amp;&amp;d&lt;600)v+=h(d)}bold[i]=v;if(v&gt;m)m=v}
- for(let i=0;i&lt;N;i++)bold[i]/=m}
+{const h=k=>{const u=k*.05;return u**5*Math.exp(-u)/120-u**15*Math.exp(-u)/7846046208000};let m=0;
+ for(let i=0;i<N;i++){let v=0;for(const off of[0,N])for(let k=R0/50|0;k<R1/50;k++){const d=i+off-k;if(d>0&&d<600)v+=h(d)}bold[i]=v;if(v>m)m=v}
+ for(let i=0;i<N;i++)bold[i]/=m}
 // anatomical underlay: 64x88 axial MRI slice, 4-bit (public-domain scan, overlay removed)
-const BW=64,BH=88,an=new Float32Array(BW*BH),ac=document.createElement(&#x27;canvas&#x27;);ac.width=BW;ac.height=BH;
-try{const b=atob(&#x27;AAAAAAAAAAAAAAAAAAExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEzQyEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNniHd3iIYgAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADiGZ3q7uYZ5lhAAAAAAAAAAAAAAAAAAABAAAAAAAAAWhorIuYisy8h4phAAAAAAAAAAAAAAAAAAAAAAAAAABIZpqVQhEREUfaqIowAAAAAAAAAAAAAAAAAAAAAAAAFYSMliESMhESESmsl5YQAAAAAAAAAAAAAAAAAAAAAAF2atkgIzQzISREITv8aIEAAAAAAAAAAAAAAAAAAAAAJ2arYRIyQzMyNDRUIY7YdxAAAAAAAAAAAAAAAAAAAAGFbKQUcyMRIjMzMzZjFM94cQAAAAAAAAAAAAAAAAAAF1fKMTUyMRESNEREMjZRK9eGAAAAAAAAAAAAAAAAAABme7MVMSIRESNFVVVCNFUhrXlQAAAAAAAAAAAAAAAAA4V5MEISIBEjRVVmZlQjJVEa56QAAAAAAAAAAAAAAAAXWaMDQRIzNFZlVlZ3VVEyRRG9ehAAAAAAAAAAAAAAAFZ8MDQiI1RGd2ZmVWdmUAMSIUuXcAAAAAAAAAAAAAABhJcCVCQxNFd3ZmZkNnZBEDJEBpiiAAAAAAAAAAAAAAVZchVRRVMzRmd2ZnU0d2UwEyYwe3cAAAAAAAAAAAAAGEtBNBNEQkVFZnZ3dkJXh2MBQmIsaiAAAAAAAAAAAABVmBESIBERNERWZnd3YzV4dRIzQxW3cAAAAAAAAAAAAoWzABMRQiQzREVmZ3d3Znh0JVQxEpaSAAAAAAEAAAAFWVEBRTNUJFRERWZmZ3d3dTNXZiMBW2gQAAAAEAAAABg6IBNVVGQTVUREVmZWd3dkJXhkJBIbeTAAAAAAAAAAVncDIkZmZSNEREM1Zmd3Z2Q1d2QzVybGcAAAAAAAAAF0tBUzI1dmZUREMiNFZ3d3ZUVndURHYsaiAAAAAAAAAnShMyVTNnZERFUyISNFZ3d2Zmd2ZkVQaIUAAAAAAAAFVnAzRWQ2ZlRFVUIRERN3dnd3d3d3ZEE9WAAAAAAAAAc5UTVndmZEVEVlQxEkRnd3d3d3d4h0MSxZEAAAAAAAJjohNGZmdjEzRmZUEUVnd2d3d3ZneHIzCokgAAAAAABESBJBNEVlMkRWZlM0RVRWd3d3ZUZ2NVIIp1AAAAAAAFJmAjIAE0QxRWZlREMhI1dnZndUNWRWQgS1kAAAAAABUqQTQwFDIhNVZmU0MiNFZ3ZFZEQ0M0MzEqaiAAAAAAJDghQxFWVTI0VWZmVVVVZ3dlM1VFZWd0MQmYUAAAAAAzRxIgA1ZmZCJWZmZlRWZ2d3ZTV3iIiYRCBdWAAAAAAEJlExEDVVVlQ1VmZnVEZ3d3d2NGeHZ2MkEE1pEAAAABUVIUVSEjMkVVZmZmZTVnd2dnVXeIdCRoURKnhAAAAAFCUTVnVDETRVZmZmZlVVVmdmd3d3h2SJhzEbhmAAAAAjIwMkd2ZCVmVlVmZmVSI0RnZ2d2V3ZIhmRAjVcQAAADIiAxVnZkNWZlVmZmZCNTNWdnd3ZFUmmENGGPRyAAAAMjMTJXZ1EVVTVVVmZlU1Znd3d2diV2iXMlUH1WMAAABCIRQ2VFZEMhNVVWZmZSNWd2Znd1J3iIciZQiHRQAAAEFBFkMxR2ZVIVVWZmZlNWd3d2Z2Q3iHdyNlCGZkAAAAQjIFQBRnZmVAJFZmZlQ2ZlZ3dkRXiId2NIQqhHMAAABBMgNRJmZ3ZmVFZlRVUyIiJnd3d4h3iHZVgzl2gQAAAFEhAjECRWQzVmZmUjVBNCEmd3d4h2eIdlSTOVhwAAAAUjMDQQFGZFVWZmZTATIkIld3d4d3d3dlU3GLSVAAAAFSJRFDEkZmdmZmZmVEVBEDZ3d3dUZnd2ZlYptbMAAAAmI1MEMzNWZUNFVmZnZlNTJXd3dkI0Z3ZmZExYsgAAACUUYhMyI0VTEAFGZnY1U1UzZ3VGQjRnd2VhbTmgAAAAJRVVASMiNERUMjZldkM1Z1R3diEiRnd3ZEGKOnAAAAAmJkMQESM0RWZmZmRnZDRXd3d3YzNWd2MyFMVbQAAAAAZEhDICMzMzFGd3ZEdlRFZ3d3eGVFV3VGMqw4oQAAAAA2N5VEEiQ0MEZlVlRWVEVEd2Z2ZTRWZCIWp0lgAAAAAARjW3ZRIjVBRUJGZEVVVVd3RXVUIkZCIUuTeiAAAAAAACdKplQSFFQSFFdkVVVWZ3dVhVQRNSIUrFaYAAAAAAAABnWaZjEiNTEVZ2RVREVUZlN3ZhMzIVrYaKUAAAAAAAABdjl6hAIyMQNXdmVDRENVIkQ0MSMWrNl5ogAAAAAAAAAXZFqoQRIRIkZ2VDNFQRFGZTIRE4l72XmAAAAAAAAAAABXVHmXIQEBNVVUMjMwEVZTERFIdqznekAAAAAAAAAAAAJ3RaqWIRESEhESI0QzMiIQN7i823eHAAAAAAAAAAAAABZzJ3mWMQEREQAAEBEREDeprKh3mVAAAAAAAAAAAAAABIY2mqumZBAAABAAABI3qnVFaZYxAAAAAAAAAAAAAAABd1WJu7u6hkISISRWipp0M3qDEAAAAAAAAAAAAAAAAABIdWirzMy7qKuZm6u7ZER4mVAAAAAAAAAAAAAAAAAAAAJndmeahlnMmWeau4VFZ4mUAAAAAAAAAAAAAAAAAAAAAAFFd2ZmdLukRVVDRXmZlRAAAAAAAAAAAAAAAAAAAAAAAAADRDGFR1R5mIiJmGMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAADhmeZmWVUMhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUZkQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAIiIiMyIiIiIiIiIiIiOEIiIiIiIiIiIiIiIiIiIiIiI=&#x27;);for(let i=0;i&lt;b.length;i++){const v=b.charCodeAt(i);an[2*i]=(v&gt;&gt;4)/15;an[2*i+1]=(v&amp;15)/15}}catch(e){}
-{const g=ac.getContext(&#x27;2d&#x27;),id=g.createImageData(BW,BH);for(let i=0;i&lt;BW*BH;i++){const v=Math.round(255*an[i]);id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}g.putImageData(id,0,0)}
+const BW=64,BH=88,an=new Float32Array(BW*BH),ac=document.createElement('canvas');ac.width=BW;ac.height=BH;
+try{const b=atob('AAAAAAAAAAAAAAAAAAExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEzQyEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNniHd3iIYgAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADiGZ3q7uYZ5lhAAAAAAAAAAAAAAAAAAABAAAAAAAAAWhorIuYisy8h4phAAAAAAAAAAAAAAAAAAAAAAAAAABIZpqVQhEREUfaqIowAAAAAAAAAAAAAAAAAAAAAAAAFYSMliESMhESESmsl5YQAAAAAAAAAAAAAAAAAAAAAAF2atkgIzQzISREITv8aIEAAAAAAAAAAAAAAAAAAAAAJ2arYRIyQzMyNDRUIY7YdxAAAAAAAAAAAAAAAAAAAAGFbKQUcyMRIjMzMzZjFM94cQAAAAAAAAAAAAAAAAAAF1fKMTUyMRESNEREMjZRK9eGAAAAAAAAAAAAAAAAAABme7MVMSIRESNFVVVCNFUhrXlQAAAAAAAAAAAAAAAAA4V5MEISIBEjRVVmZlQjJVEa56QAAAAAAAAAAAAAAAAXWaMDQRIzNFZlVlZ3VVEyRRG9ehAAAAAAAAAAAAAAAFZ8MDQiI1RGd2ZmVWdmUAMSIUuXcAAAAAAAAAAAAAABhJcCVCQxNFd3ZmZkNnZBEDJEBpiiAAAAAAAAAAAAAAVZchVRRVMzRmd2ZnU0d2UwEyYwe3cAAAAAAAAAAAAAGEtBNBNEQkVFZnZ3dkJXh2MBQmIsaiAAAAAAAAAAAABVmBESIBERNERWZnd3YzV4dRIzQxW3cAAAAAAAAAAAAoWzABMRQiQzREVmZ3d3Znh0JVQxEpaSAAAAAAEAAAAFWVEBRTNUJFRERWZmZ3d3dTNXZiMBW2gQAAAAEAAAABg6IBNVVGQTVUREVmZWd3dkJXhkJBIbeTAAAAAAAAAAVncDIkZmZSNEREM1Zmd3Z2Q1d2QzVybGcAAAAAAAAAF0tBUzI1dmZUREMiNFZ3d3ZUVndURHYsaiAAAAAAAAAnShMyVTNnZERFUyISNFZ3d2Zmd2ZkVQaIUAAAAAAAAFVnAzRWQ2ZlRFVUIRERN3dnd3d3d3ZEE9WAAAAAAAAAc5UTVndmZEVEVlQxEkRnd3d3d3d4h0MSxZEAAAAAAAJjohNGZmdjEzRmZUEUVnd2d3d3ZneHIzCokgAAAAAABESBJBNEVlMkRWZlM0RVRWd3d3ZUZ2NVIIp1AAAAAAAFJmAjIAE0QxRWZlREMhI1dnZndUNWRWQgS1kAAAAAABUqQTQwFDIhNVZmU0MiNFZ3ZFZEQ0M0MzEqaiAAAAAAJDghQxFWVTI0VWZmVVVVZ3dlM1VFZWd0MQmYUAAAAAAzRxIgA1ZmZCJWZmZlRWZ2d3ZTV3iIiYRCBdWAAAAAAEJlExEDVVVlQ1VmZnVEZ3d3d2NGeHZ2MkEE1pEAAAABUVIUVSEjMkVVZmZmZTVnd2dnVXeIdCRoURKnhAAAAAFCUTVnVDETRVZmZmZlVVVmdmd3d3h2SJhzEbhmAAAAAjIwMkd2ZCVmVlVmZmVSI0RnZ2d2V3ZIhmRAjVcQAAADIiAxVnZkNWZlVmZmZCNTNWdnd3ZFUmmENGGPRyAAAAMjMTJXZ1EVVTVVVmZlU1Znd3d2diV2iXMlUH1WMAAABCIRQ2VFZEMhNVVWZmZSNWd2Znd1J3iIciZQiHRQAAAEFBFkMxR2ZVIVVWZmZlNWd3d2Z2Q3iHdyNlCGZkAAAAQjIFQBRnZmVAJFZmZlQ2ZlZ3dkRXiId2NIQqhHMAAABBMgNRJmZ3ZmVFZlRVUyIiJnd3d4h3iHZVgzl2gQAAAFEhAjECRWQzVmZmUjVBNCEmd3d4h2eIdlSTOVhwAAAAUjMDQQFGZFVWZmZTATIkIld3d4d3d3dlU3GLSVAAAAFSJRFDEkZmdmZmZmVEVBEDZ3d3dUZnd2ZlYptbMAAAAmI1MEMzNWZUNFVmZnZlNTJXd3dkI0Z3ZmZExYsgAAACUUYhMyI0VTEAFGZnY1U1UzZ3VGQjRnd2VhbTmgAAAAJRVVASMiNERUMjZldkM1Z1R3diEiRnd3ZEGKOnAAAAAmJkMQESM0RWZmZmRnZDRXd3d3YzNWd2MyFMVbQAAAAAZEhDICMzMzFGd3ZEdlRFZ3d3eGVFV3VGMqw4oQAAAAA2N5VEEiQ0MEZlVlRWVEVEd2Z2ZTRWZCIWp0lgAAAAAARjW3ZRIjVBRUJGZEVVVVd3RXVUIkZCIUuTeiAAAAAAACdKplQSFFQSFFdkVVVWZ3dVhVQRNSIUrFaYAAAAAAAABnWaZjEiNTEVZ2RVREVUZlN3ZhMzIVrYaKUAAAAAAAABdjl6hAIyMQNXdmVDRENVIkQ0MSMWrNl5ogAAAAAAAAAXZFqoQRIRIkZ2VDNFQRFGZTIRE4l72XmAAAAAAAAAAABXVHmXIQEBNVVUMjMwEVZTERFIdqznekAAAAAAAAAAAAJ3RaqWIRESEhESI0QzMiIQN7i823eHAAAAAAAAAAAAABZzJ3mWMQEREQAAEBEREDeprKh3mVAAAAAAAAAAAAAABIY2mqumZBAAABAAABI3qnVFaZYxAAAAAAAAAAAAAAABd1WJu7u6hkISISRWipp0M3qDEAAAAAAAAAAAAAAAAABIdWirzMy7qKuZm6u7ZER4mVAAAAAAAAAAAAAAAAAAAAJndmeahlnMmWeau4VFZ4mUAAAAAAAAAAAAAAAAAAAAAAFFd2ZmdLukRVVDRXmZlRAAAAAAAAAAAAAAAAAAAAAAAAADRDGFR1R5mIiJmGMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAADhmeZmWVUMhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUZkQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAIiIiMyIiIiIiIiIiIiOEIiIiIiIiIiIiIiIiIiIiIiI=');for(let i=0;i<b.length;i++){const v=b.charCodeAt(i);an[2*i]=(v>>4)/15;an[2*i+1]=(v&15)/15}}catch(e){}
+{const g=ac.getContext('2d'),id=g.createImageData(BW,BH);for(let i=0;i<BW*BH;i++){const v=Math.round(255*an[i]);id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}g.putImageData(id,0,0)}
 // functional grid 32x44: reading-related regions (posterior, lateral, frontal), per-voxel weight, brain mask, temporal noise
 const FW=32,FH=44,REG=[[.40,.79,1,.085],[.61,.79,.9,.085],[.21,.62,.8,.07],[.33,.30,.55,.055],[.67,.30,.45,.055],[.21,.42,.5,.06]];
 const wv=new Float32Array(FW*FH),mk=new Uint8Array(FW*FH),nz=new Float32Array(FW*FH);
-for(let j=0;j&lt;FH;j++)for(let i=0;i&lt;FW;i++){const u=(i+.5)/FW,v=(j+.5)/FH,k=j*FW+i;let w=0;
+for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const u=(i+.5)/FW,v=(j+.5)/FH,k=j*FW+i;let w=0;
  for(const r of REG){const d2=(u-r[0])**2+((v-r[1])*1.2)**2;w+=r[2]*Math.exp(-d2/(2*r[3]*r[3]))}wv[k]=w;
- const a=(an[2*j*BW+2*i]+an[(2*j+1)*BW+2*i+1])/2,e=((u-.5)/.36)**2+((v-.49)/.33)**2;mk[k]=a&gt;.28&amp;&amp;e&lt;1?1:0}
-const gn=()=&gt;Math.random()+Math.random()+Math.random()-1.5;
+ const a=(an[2*j*BW+2*i]+an[(2*j+1)*BW+2*i+1])/2,e=((u-.5)/.36)**2+((v-.49)/.33)**2;mk[k]=a>.28&&e<1?1:0}
+const gn=()=>Math.random()+Math.random()+Math.random()-1.5;
 // EEG model as on the title slide: 1/f background, eye-movement steps and a blink at F7, alpha and lambda at O1
-const AR=[.99,.95,.8,.55,.3],NR=AR.map(a=&gt;Math.sqrt(1-a*a)/.2887),bg=[[0,0,0,0,0],[0,0,0,0,0]];
+const AR=[.99,.95,.8,.55,.3],NR=AR.map(a=>Math.sqrt(1-a*a)/.2887),bg=[[0,0,0,0,0],[0,0,0,0,0]];
 let seed=7,A=1,eog=0,T0=performance.now(),last=0,lastP=0;
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647-.5}
-function pink(st){let v=0;for(let k=0;k&lt;5;k++){st[k]=AR[k]*st[k]+rnd();v+=.19*st[k]*NR[k]}return v}
+function pink(st){let v=0;for(let k=0;k<5;k++){st[k]=AR[k]*st[k]+rnd();v+=.19*st[k]*NR[k]}return v}
 function G(d,sd){return Math.exp(-d*d/(2*sd*sd))}
-function sample(T,p,dt){const rd=p&gt;=R0&amp;&amp;p&lt;R1;A+=((rd?.5:1)-A)*(1-Math.exp(-dt/300));eog*=Math.exp(-dt/1200);let lam=0;
- for(const e of ev){if(e.dx!==undefined&amp;&amp;lastP&lt;e.t1&amp;&amp;p&gt;=e.t1)eog-=e.dx/420;lam+=.35*G(p-e.t0-90,22)}
+function sample(T,p,dt){const rd=p>=R0&&p<R1;A+=((rd?.5:1)-A)*(1-Math.exp(-dt/300));eog*=Math.exp(-dt/1200);let lam=0;
+ for(const e of ev){if(e.dx!==undefined&&lastP<e.t1&&p>=e.t1)eog-=e.dx/420;lam+=.35*G(p-e.t0-90,22)}
  const ts=T/1000,env=.3+.7*(.5+.5*Math.sin(2.32*ts))*(.5+.5*Math.sin(3.83*ts+1)),al=Math.sin(64.1*ts+.6*Math.sin(1.88*ts)),bl=G(p-BL,90);lastP=p;
  return[eog+2.8*bl+.12*A*al+pink(bg[0]),1.25*A*env*al+lam+.25*bl+pink(bg[1])]}
-const hd=CH.map(()=&gt;({px:null,py:null}));
-function step(now){if(!c.width||c.width!==Math.round(innerWidth*(devicePixelRatio||1)))size();if(!c.width)return;
+const hd=CH.map(()=>({px:null,py:null}));
+function step(now){if(!c.width||c.width!==Math.round(__iw()*(__dpr()||1)))size();if(!c.width)return;
  const T=now-T0,dt=4;
- for(let tt=last;tt&lt;T;tt+=dt){const p=tt%CYC;if(p&lt;lastP)hd.forEach(h=&gt;h.px=null);const v=sample(tt,p,dt),px=GUT+p/CYC*(EW-GUT);
-  CH.forEach((ch,k)=&gt;{const h=hd[k],sx=strips[k].getContext(&#x27;2d&#x27;),py=Math.max(3,Math.min(ch.h-3,ch.h/2-v[k]*15.5));
-   if(h.px!==null&amp;&amp;px&gt;h.px){sx.strokeStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;sx.lineWidth=2.2*s;sx.lineJoin=&#x27;round&#x27;;sx.beginPath();sx.moveTo(h.px*s,h.py*s);sx.lineTo(px*s,py*s);sx.stroke()}
+ for(let tt=last;tt<T;tt+=dt){const p=tt%CYC;if(p<lastP)hd.forEach(h=>h.px=null);const v=sample(tt,p,dt),px=GUT+p/CYC*(EW-GUT);
+  CH.forEach((ch,k)=>{const h=hd[k],sx=strips[k].getContext('2d'),py=Math.max(3,Math.min(ch.h-3,ch.h/2-v[k]*15.5));
+   if(h.px!==null&&px>h.px){sx.strokeStyle='rgb('+RED+')';sx.lineWidth=2.2*s;sx.lineJoin='round';sx.beginPath();sx.moveTo(h.px*s,h.py*s);sx.lineTo(px*s,py*s);sx.stroke()}
    sx.clearRect((px+3)*s,0,24*s,strips[k].height);h.px=px;h.py=py})}
- last=T;for(let k=0;k&lt;nz.length;k++)nz[k]=.9*nz[k]+.3*gn();
+ last=T;for(let k=0;k<nz.length;k++)nz[k]=.9*nz[k]+.3*gn();
  draw(T%CYC)}
-const MONO=&#x27;500 24px ui-monospace,&quot;SF Mono&quot;,Menlo,Consolas,monospace&#x27;,SANS=&#x27;24px -apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif&#x27;;
-const ex=ms=&gt;GUT+ms/CYC*(EW-GUT),bx=ms=&gt;PX0+ms/CYC*(PX1-PX0);
-function heat(z){const f=Math.min(1,(z-2.3)/3);return&#x27;rgba(&#x27;+(225+30*f|0)+&#x27;,&#x27;+(45+190*f|0)+&#x27;,&#x27;+(35+40*f|0)+&#x27;,.92)&#x27;}
-function txt(t,X,Y,al,col,f){x.font=f||MONO;if(&#x27;letterSpacing&#x27; in x)x.letterSpacing=f?&#x27;0px&#x27;:&#x27;2px&#x27;;x.textAlign=al||&#x27;left&#x27;;x.fillStyle=col||_MUTE();x.fillText(t,X,Y)}
+const MONO='500 24px ui-monospace,"SF Mono",Menlo,Consolas,monospace',SANS='24px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif';
+const ex=ms=>GUT+ms/CYC*(EW-GUT),bx=ms=>PX0+ms/CYC*(PX1-PX0);
+function heat(z){const f=Math.min(1,(z-2.3)/3);return'rgba('+(225+30*f|0)+','+(45+190*f|0)+','+(35+40*f|0)+',.92)'}
+function txt(t,X,Y,al,col,f){x.font=f||MONO;if('letterSpacing' in x)x.letterSpacing=f?'0px':'2px';x.textAlign=al||'left';x.fillStyle=col||_MUTE();x.fillText(t,X,Y)}
 function draw(p){
- x.clearRect(0,0,c.width,c.height);x.save();x.scale(s,s);x.textBaseline=&#x27;alphabetic&#x27;;
- const rd=p&gt;=R0&amp;&amp;p&lt;R1,bl=Math.abs(p-BL)&lt;260,fade=p&lt;R1?1:Math.max(0,1-(p-R1)/1200);
+ x.clearRect(0,0,c.width,c.height);x.save();x.scale(s,s);x.textBaseline='alphabetic';
+ const rd=p>=R0&&p<R1,bl=Math.abs(p-BL)<260,fade=p<R1?1:Math.max(0,1-(p-R1)/1200);
  // where the eyes stop on the sentence
- if(p&gt;=R0&amp;&amp;fade&gt;0){let pr=null;for(const e of ev){if(p&lt;e.t0)break;const cur=p&lt;e.t1&amp;&amp;p&lt;R1,gr=cur?.55+.45*Math.min(1,(p-e.t0)/(e.t1-e.t0)):1;
-  if(pr){x.strokeStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+.45*fade+&#x27;)&#x27;;x.lineWidth=1.5;x.beginPath();x.moveTo(pr.x,LY);x.lineTo(e.x,LY);x.stroke()}
-  x.fillStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+(cur?.22:.12)*fade+&#x27;)&#x27;;x.strokeStyle=&#x27;rgba(&#x27;+RED+&#x27;,&#x27;+(cur?.9:.45)*fade+&#x27;)&#x27;;x.lineWidth=cur?2.5:1.5;x.beginPath();x.arc(e.x,LY,e.r*gr,0,7);x.fill();x.stroke();pr=e}}
+ if(p>=R0&&fade>0){let pr=null;for(const e of ev){if(p<e.t0)break;const cur=p<e.t1&&p<R1,gr=cur?.55+.45*Math.min(1,(p-e.t0)/(e.t1-e.t0)):1;
+  if(pr){x.strokeStyle='rgba('+RED+','+.45*fade+')';x.lineWidth=1.5;x.beginPath();x.moveTo(pr.x,LY);x.lineTo(e.x,LY);x.stroke()}
+  x.fillStyle='rgba('+RED+','+(cur?.22:.12)*fade+')';x.strokeStyle='rgba('+RED+','+(cur?.9:.45)*fade+')';x.lineWidth=cur?2.5:1.5;x.beginPath();x.arc(e.x,LY,e.r*gr,0,7);x.fill();x.stroke();pr=e}}
  // the reading period on both time axes
- x.fillStyle=&#x27;rgba(&#x27;+RED+&#x27;,.10)&#x27;;x.fillRect(ex(R0),CH[0].y,ex(R1)-ex(R0),CH[1].y+CH[1].h-CH[0].y);x.fillRect(bx(R0),PY0,bx(R1)-bx(R0),PY1-PY0);
- txt(&#x27;EEG · PRĄD · OD RAZU&#x27;,0,128);txt(bl?&#x27;MRUGNIĘCIE&#x27;:rd?&#x27;CZYTANIE&#x27;:&#x27;SPOCZYNEK&#x27;,EW,128,&#x27;right&#x27;,rd||bl?&#x27;rgb(&#x27;+RED+&#x27;)&#x27;:0);
- CH.forEach(ch=&gt;{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(EW,m);x.stroke();icon(ch.ic,0,m-18);txt(ch.n,50,m+8)});
+ x.fillStyle='rgba('+RED+',.10)';x.fillRect(ex(R0),CH[0].y,ex(R1)-ex(R0),CH[1].y+CH[1].h-CH[0].y);x.fillRect(bx(R0),PY0,bx(R1)-bx(R0),PY1-PY0);
+ txt('EEG · PRĄD · OD RAZU',0,128);txt(bl?'MRUGNIĘCIE':rd?'CZYTANIE':'SPOCZYNEK',EW,128,'right',rd||bl?'rgb('+RED+')':0);
+ CH.forEach(ch=>{const m=ch.y+ch.h/2;x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(GUT,m);x.lineTo(EW,m);x.stroke();icon(ch.ic,0,m-18);txt(ch.n,50,m+8)});
  x.restore();
- strips.forEach((st,k)=&gt;{if(st.width&amp;&amp;st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
- x.save();x.scale(s,s);x.textBaseline=&#x27;alphabetic&#x27;;
- x.fillStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;CH.forEach((ch,k)=&gt;{if(hd[k].px!==null){x.beginPath();x.arc(hd[k].px,ch.y+hd[k].py,5,0,7);x.fill()}});
- for(let k=0;k&lt;16;k+=4){txt(k+&#x27; s&#x27;,ex(k*1000),CH[1].y+CH[1].h+34,&#x27;center&#x27;);txt(k+&#x27; s&#x27;,bx(k*1000),PY1+34,&#x27;center&#x27;)}
- txt(&#x27;milisekundy · słabo widać, skąd płynie sygnał&#x27;,0,470,&#x27;left&#x27;,0,SANS);
- // fMRI: underlay plus thresholded activation (z &gt; 2.3), red to yellow
- txt(&#x27;FMRI · PRZEPŁYW KRWI · PO SEKUNDACH&#x27;,SX,128);txt(&#x27;t = &#x27;+(p/1000).toFixed(1).replace(&#x27;.&#x27;,&#x27;,&#x27;)+&#x27; s&#x27;,W,128,&#x27;right&#x27;);
- x.fillStyle=&#x27;#08090B&#x27;;x.fillRect(SX,SY,SW,SH);x.imageSmoothingEnabled=true;x.drawImage(ac,SX,SY,SW,SH);
+ strips.forEach((st,k)=>{if(st.width&&st.height)x.drawImage(st,0,Math.round(CH[k].y*s))});
+ x.save();x.scale(s,s);x.textBaseline='alphabetic';
+ x.fillStyle='rgb('+RED+')';CH.forEach((ch,k)=>{if(hd[k].px!==null){x.beginPath();x.arc(hd[k].px,ch.y+hd[k].py,5,0,7);x.fill()}});
+ for(let k=0;k<16;k+=4){txt(k+' s',ex(k*1000),CH[1].y+CH[1].h+34,'center');txt(k+' s',bx(k*1000),PY1+34,'center')}
+ txt('milisekundy · słabo widać, skąd płynie sygnał',0,470,'left',0,SANS);
+ // fMRI: underlay plus thresholded activation (z > 2.3), red to yellow
+ txt('FMRI · PRZEPŁYW KRWI · PO SEKUNDACH',SX,128);txt('t = '+(p/1000).toFixed(1).replace('.',',')+' s',W,128,'right');
+ x.fillStyle='#08090B';x.fillRect(SX,SY,SW,SH);x.imageSmoothingEnabled=true;x.drawImage(ac,SX,SY,SW,SH);
  const n=(p/50)|0,b=bold[n],vw=SW/FW,vh=SH/FH;
- for(let j=0;j&lt;FH;j++)for(let i=0;i&lt;FW;i++){const k=j*FW+i;if(!mk[k])continue;const z=wv[k]*b*8+nz[k];if(z&gt;2.3){x.fillStyle=heat(z);x.fillRect(SX+i*vw,SY+j*vh,vw+.5,vh+.5)}}
+ for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const k=j*FW+i;if(!mk[k])continue;const z=wv[k]*b*8+nz[k];if(z>2.3){x.fillStyle=heat(z);x.fillRect(SX+i*vw,SY+j*vh,vw+.5,vh+.5)}}
  // BOLD time course on the same clock
- const yb=PY0+.72*(PY1-PY0),ys=v=&gt;yb-v*.62*(PY1-PY0);
+ const yb=PY0+.72*(PY1-PY0),ys=v=>yb-v*.62*(PY1-PY0);
  x.strokeStyle=_RULE();x.lineWidth=1;x.beginPath();x.moveTo(PX0,yb);x.lineTo(PX1,yb);x.stroke();
- x.strokeStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;x.lineWidth=2.5;x.lineJoin=&#x27;round&#x27;;x.beginPath();for(let i=0;i&lt;=n;i++){const X=bx(i*50),Y=ys(bold[i]);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
- x.fillStyle=&#x27;rgb(&#x27;+RED+&#x27;)&#x27;;x.beginPath();x.arc(bx(p),ys(b),5,0,7);x.fill();
- txt(&#x27;SYGNAŁ BOLD&#x27;,PX0+8,PY0+30);
- txt(&#x27;szczyt ok. 5–6 s po aktywności&#x27;,PX0,470,&#x27;left&#x27;,0,SANS);txt(&#x27;za to widać, gdzie pracuje mózg&#x27;,PX0,500,&#x27;left&#x27;,0,SANS);
+ x.strokeStyle='rgb('+RED+')';x.lineWidth=2.5;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const X=bx(i*50),Y=ys(bold[i]);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+ x.fillStyle='rgb('+RED+')';x.beginPath();x.arc(bx(p),ys(b),5,0,7);x.fill();
+ txt('SYGNAŁ BOLD',PX0+8,PY0+30);
+ txt('szczyt ok. 5–6 s po aktywności',PX0,470,'left',0,SANS);txt('za to widać, gdzie pracuje mózg',PX0,500,'left',0,SANS);
  x.restore()}
-function reset(){T0=performance.now();last=0;lastP=0;eog=0;A=1;bg.forEach(st=&gt;st.fill(0));hd.forEach(h=&gt;h.px=null);strips.forEach(st=&gt;st.getContext(&#x27;2d&#x27;).clearRect(0,0,st.width,st.height))}
-addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data===&#x27;restart&#x27;)reset()});
-if(matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches){T0=0;last=0;step(7000)}
+function reset(){T0=performance.now();last=0;lastP=0;eog=0;A=1;bg.forEach(st=>st.fill(0));hd.forEach(h=>h.px=null);strips.forEach(st=>st.getContext('2d').clearRect(0,0,st.width,st.height))}
+__on('message',e=>{if(e.data==='restart')reset()});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){T0=0;last=0;step(7000)}
 else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now())}
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+
+__box.__still=()=>{size();T0=0;last=0;step(7000)};})();</script></div>
 <p class="src" style="font-size:18px"><span class="k">ŹRÓDŁA</span> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3073717/">Glover, Overview of functional magnetic resonance imaging (2011)</a> / <span class="k">PODKŁAD MRI</span> <a href="https://commons.wikimedia.org/wiki/File:FMRI_scan_during_working_memory_tasks.jpg">J. Graner, NICoE, domena publiczna</a> · EEG i fMRI: uproszczona symulacja, nie pomiar</p>
 
 </section>
 
 <section id="landscape" data-title="Od opaski do implantu" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">04 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">04 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Przegląd: od sklepu do sali operacyjnej</p>
 <h2 class="title in" style="--i:1">Od opaski do implantu</h2>
 <div class="row" style="gap:20px;align-items:flex-start">
@@ -456,7 +457,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="iga" data-title="Dane neuronalne Igi Świątek w Chinach?" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">05 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">05 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Opaska do treningu mentalnego</p>
 <h2 class="title in" style="--i:1">Dane neuronalne Igi Świątek w Chinach?</h2>
 <div class="row" style="gap:48px;align-items:stretch">
@@ -500,7 +501,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="password" data-title="Hasło do własnych myśli" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">08 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">08 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Mowa wewnętrzna · Stanford · 2025</p>
 <h2 class="title in" style="--i:1">Hasło do własnych myśli</h2>
 <div class="row" style="gap:40px;align-items:stretch">
@@ -520,7 +521,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="world" data-title="Jak reaguje świat" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">09 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">09 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Odpowiedź prawa</p>
 <h2 class="title in" style="--i:1">Jak reaguje świat</h2>
 <div class="row" style="gap:20px;align-items:stretch">
@@ -550,7 +551,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="emotions" data-title="Emocje: zakaz. Zmęczenie: poza zakazem." data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">10 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">10 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Unia Europejska · AI Act (rozporządzenie 2024/1689)</p>
 <h2 class="title in" style="--i:1">Emocje: zakaz. Zmęczenie: poza zakazem.</h2>
 <div class="row" style="gap:40px;align-items:stretch">
@@ -572,7 +573,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="thought" data-title="„Nikt nie może być zmuszany do ujawnienia swoich myśli”" class="dark" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">11 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">11 / 12</p></div>
 <p class="eyebrow in" style="--i:0">Międzynarodowy Pakt Praw Obywatelskich i Politycznych · art. 18</p>
 <h2 class="title in" style="--i:1">„Nikt nie może być zmuszany do ujawnienia swoich myśli”</h2>
 <p class="label in" style="--i:2">Komitet Praw Człowieka ONZ, Komentarz ogólny nr 22 (1993), pkt 3 · tłumaczenie własne</p>
@@ -587,7 +588,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </section>
 
 <section id="close" data-title="Rozrusznik serca jako świadek" class="red" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli</p><p class="label">12 / 13</p></div>
+<div class="top"><p class="label">Prywatność myśli</p><p class="label">12 / 12</p></div>
 <div class="qrbox" style="position:absolute;left:1572px;top:652px;width:220px;display:flex;flex-direction:column;gap:6px;align-items:flex-end">
 <p class="label right" style="white-space:nowrap">Slajdy i źródła</p>
 <img src="assets/qr.png" alt="Kod QR do slajdów: lszoszk.github.io/talks/prywatnosc-mysli" style="width:220px;height:220px;object-fit:contain;background:#FFFFFF">
@@ -607,31 +608,6 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
 </div>
 </div>
 <p class="src"><span class="k">ŹRÓDŁO</span> · <a href="https://www.cbsnews.com/news/pacemaker-data-court-ross-compton/">CBS News, Judge rules that pacemaker data can be used against defendant (2017)</a></p>
-
-</section>
-
-<section id="lab" data-title="Prawnik w laboratorium" data-transition="fade">
-<div class="top"><p class="label">Prywatność myśli · dodatek</p><p class="label">13 / 13</p></div>
-<div class="row" style="flex:1;gap:72px;align-items:stretch">
-<div class="col grow" style="gap:28px;justify-content:center">
-<p class="eyebrow in" style="--i:0">Fulbright · Columbia University · 2024–25</p>
-<h2 class="title in" style="--i:1">Prawnik w laboratorium</h2>
-<p class="lead in" style="--i:2">Rok wśród neurobiologów prof. Rafaela Yuste, z pytaniami prawnika o dane neuronalne.</p>
-<div class="card cardred in" style="--i:3">
-<p class="ct">Efekt: „Mental privacy” (EMBO Reports, 2025)</p>
-<p class="small">wspólny artykuł z prof. Yuste, cytowany w raporcie Sekretarza Generalnego ONZ (A/81/351, 2026)</p>
-</div>
-<div class="card in" style="--i:4">
-<p class="ct">Fulbright: rok nauki i badań w USA</p>
-<p class="small">stypendia dla absolwentów (także LL.M), doktorantów i naukowców · <a href="https://fulbright.edu.pl/">fulbright.edu.pl</a></p>
-</div>
-</div>
-<div class="col in" style="--i:2;gap:12px">
-<img src="assets/columbia-2024.jpg" alt="Selfie Łukasza Szoszkiewicza w laboratorium NeuroTechnology Center na Uniwersytecie Columbia: stoły laboratoryjne, półki z aparaturą, laptop na pierwszym planie" style="width:560px;height:690px;object-fit:cover;border:1px solid #D0CCC4">
-<p class="label">Columbia University · 1 sierpnia 2024</p>
-</div>
-</div>
-<p class="src"><span class="k">ŹRÓDŁA</span> · <a href="https://ntc.columbia.edu/">NeuroTechnology Center, Columbia University</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12287510/">Szoszkiewicz &amp; Yuste, EMBO Reports 26 (2025)</a> / <a href="https://docs.un.org/en/A/81/351">ONZ, A/81/351</a></p>
 
 </section>
 
@@ -655,7 +631,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
  // The talk clock starts when leaving slide 1, as if on schedule; going back to slide 1 resets it.
  // Pace against the times in the speaker notes: green on time (up to 59 s late), yellow 1-3 min late,
  // red over 3 min late, a turtle when a minute or more ahead.
- const PLAN=[[0, 90], [0, 50], [50, 130], [130, 215], [215, 295], [295, 365], [365, 480], [480, 545], [545, 620], [620, 710], [710, 805], [805, 900], [900, 990]],ck=document.getElementById('clock'),ckT=ck.querySelector('.t'),ckD=ck.querySelector('.dot'),ckS=ck.querySelector('.slow');
+ const PLAN=[[0, 90], [0, 50], [50, 130], [130, 215], [215, 295], [295, 365], [365, 480], [480, 545], [545, 620], [620, 710], [710, 805], [805, 900]],ck=document.getElementById('clock'),ckT=ck.querySelector('.t'),ckD=ck.querySelector('.dot'),ckS=ck.querySelector('.slow');
  let t0=null,ckOn=false;
  try{const v=JSON.parse(localStorage.getItem('pm-t0')||'null');if(v&&Date.now()-v<60*60e3)t0=v;ckOn=localStorage.getItem('pm-clock')==='1'}catch(e){}
  function setT0(v){t0=v;try{v===null?localStorage.removeItem('pm-t0'):localStorage.setItem('pm-t0',JSON.stringify(v))}catch(e){}}
@@ -689,7 +665,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
   const v=clip(i);if(v){v.dataset.played=back?'1':'';if(!back&&v.currentTime>0)v.currentTime=0}
   slides.forEach((s,j)=>s.classList.toggle('on',j===i));
   // EEG/fMRI animations start from the beginning whenever their slide comes up
-  slides[i].querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.postMessage('restart','*')}catch(e){}});
+  slides[i].querySelectorAll('.embed').forEach(e=>{if(e.__restart)e.__restart()});
   // a clip marked auto plays from the start as soon as its slide comes up
   slides[i].querySelectorAll('video[data-start="auto"]').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
   frags(i).forEach(f=>f.classList.toggle('visible',!!back));
