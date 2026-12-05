@@ -646,7 +646,7 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
  // The talk clock starts when leaving slide 1, as if on schedule; going back to slide 1 resets it.
  // Pace against the times in the speaker notes: green on time (up to 59 s late), yellow 1-3 min late,
  // red over 3 min late, a turtle when a minute or more ahead.
- const PLAN=[[0, 45], [45, 135], [135, 195], [195, 270], [270, 330], [330, 405], [405, 480], [480, 585], [585, 660], [660, 750], [750, 870], [870, 960]],ck=document.getElementById('clock'),ckT=ck.querySelector('.t'),ckD=ck.querySelector('.dot'),ckS=ck.querySelector('.slow');
+ const PLAN=[[0, 90], [45, 135], [135, 195], [195, 270], [270, 330], [330, 405], [405, 480], [480, 585], [585, 660], [660, 750], [750, 870], [870, 960]],ck=document.getElementById('clock'),ckT=ck.querySelector('.t'),ckD=ck.querySelector('.dot'),ckS=ck.querySelector('.slow');
  let t0=null,ckOn=false;
  try{const v=JSON.parse(localStorage.getItem('pm-t0')||'null');if(v&&Date.now()-v<60*60e3)t0=v;ckOn=localStorage.getItem('pm-clock')==='1'}catch(e){}
  function setT0(v){t0=v;try{v===null?localStorage.removeItem('pm-t0'):localStorage.setItem('pm-t0',JSON.stringify(v))}catch(e){}}
@@ -681,6 +681,8 @@ else{(function loop(now){step(now);requestAnimationFrame(loop)})(performance.now
   slides.forEach((s,j)=>s.classList.toggle('on',j===i));
   // EEG/fMRI animations start from the beginning whenever their slide comes up
   slides[i].querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.postMessage('restart','*')}catch(e){}});
+  // a clip marked auto plays from the start as soon as its slide comes up
+  slides[i].querySelectorAll('video[data-start="auto"]').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
   frags(i).forEach(f=>f.classList.toggle('visible',!!back));
   pg.textContent=(i+1)+' / '+slides.length;
   sr.textContent='Slajd '+(i+1)+' z '+slides.length+': '+slides[i].dataset.title;
