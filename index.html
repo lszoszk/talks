@@ -1,159 +1,850 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>talks | Łukasz Szoszkiewicz</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
-<script>
-  // Match the main site's theme toggle (shared localStorage on lszoszk.github.io),
-  // fall back to the OS preference.
-  (function(){
-    var t = null;
-    try { t = localStorage.getItem("theme"); } catch(e) {}
-    if (t !== "dark" && t !== "light") {
-      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>talks | Łukasz Szoszkiewicz</title>
+  <meta name="author" content="Łukasz Szoszkiewicz" />
+  <meta name="description" content="Slide decks from talks and presentations on AI, neurotechnology, and human rights law." />
+  <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
+  <link rel="canonical" href="https://lszoszk.github.io/talks/" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
+
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --global-bg-color: #ffffff;
+      --global-text-color: #000000;
+      --global-text-color-light: #828282;
+      --global-theme-color: #b509ac;
+      --global-hover-color: #b509ac;
+      --global-hover-text-color: #ffffff;
+      --global-footer-bg-color: #1c1c1d;
+      --global-footer-text-color: #e8e8e8;
+      --global-footer-link-color: #ffffff;
+      --global-divider-color: rgba(0, 0, 0, 0.1);
+      --global-card-bg-color: #ffffff;
+      --panel-bg: #eef0f4;
     }
-    document.documentElement.setAttribute("data-theme", t);
-  })();
-</script>
-<style>
-:root{
-  --bg:#ffffff; --text:#000000; --muted:#828282;
-  --theme:#B509AC; --divider:#e8e8e8;
-}
-:root[data-theme="dark"]{
-  --bg:#1C1C1D; --text:#e8e8e8; --muted:#a5a5a5;
-  --theme:#2698BA; --divider:#3a3a3c;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);font-size:1rem;line-height:1.6;}
-.container{max-width:800px;margin:0 auto;padding:56px 20px 40px;}
-.brand{font-weight:300;font-size:1.05em;text-decoration:none;color:var(--text);}
-.brand b{font-weight:500;}
-.post-header{margin:34px 0 28px;}
-h1.post-title{font-weight:500;font-size:2rem;line-height:1.2;margin-bottom:6px;}
-.post-description{color:var(--muted);font-weight:300;}
-.talk{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--divider);align-items:flex-start;}
-.talk:first-of-type{border-top:1px solid var(--divider);}
-.talk .thumb{flex:0 0 140px;display:block;}
-.talk .thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px;background:var(--divider);filter:grayscale(.7) contrast(1.02);transition:filter .35s;}
-.talk:hover .thumb img{filter:grayscale(0);}
-.talk .date{color:var(--muted);font-size:.85em;margin-bottom:2px;}
-.talk h2{font-size:1.15em;font-weight:500;margin-bottom:2px;}
-.talk h2 a{color:var(--text);text-decoration:none;}
-.talk h2 a:hover{color:var(--theme);}
-.talk .meta{color:var(--muted);font-size:.9em;margin-bottom:6px;}
-.talk p{font-weight:300;font-size:.95em;}
-a.theme{color:var(--theme);text-decoration:none;}
-a.theme:hover{text-decoration:underline;}
-footer{margin-top:34px;color:var(--muted);font-size:.85em;font-weight:300;}
-@media (max-width:640px){
-  .container{padding-top:36px;}
-  .talk{flex-direction:column;gap:12px;}
-  .talk .thumb{flex:none;width:190px;max-width:60%;}
-}
-</style>
-<script src="statystyki.js" defer></script></head>
+
+    html[data-theme="dark"] {
+      --global-bg-color: #1c1c1d;
+      --global-text-color: #e8e8e8;
+      --global-text-color-light: #b5b8be;
+      --global-theme-color: #2698ba;
+      --global-hover-color: #2698ba;
+      --global-hover-text-color: #ffffff;
+      --global-footer-bg-color: #141415;
+      --global-footer-text-color: #a6abb4;
+      --global-footer-link-color: #e8e8e8;
+      --global-divider-color: #424246;
+      --global-card-bg-color: #212529;
+      --panel-bg: #26292e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding-top: 56px;
+      padding-bottom: 70px;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--global-text-color);
+      background-color: var(--global-bg-color);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--global-hover-color);
+      text-decoration: underline;
+    }
+
+    /* Container matching al-folio max-width: 800px */
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    /* Global fixed navbar matching al-folio */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      background-color: var(--global-bg-color);
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+
+    .navbar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .navbar-brand {
+      display: inline-block;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--global-text-color);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .navbar-brand:hover {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+
+    .navbar-brand strong {
+      font-weight: 700;
+    }
+
+    .navbar-toggler {
+      display: none;
+      padding: 0.35rem 0.5rem;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .navbar-toggler .icon-bar {
+      display: block;
+      width: 22px;
+      height: 2px;
+      margin: 4px 0;
+      border-radius: 1px;
+      background-color: var(--global-text-color);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .navbar-collapse {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-nav {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.15rem;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: var(--global-hover-color);
+      text-decoration: none;
+    }
+
+    .nav-item.active .nav-link {
+      color: var(--global-theme-color);
+      font-weight: 700;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      margin-left: 0.45rem;
+    }
+
+    #light-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--global-text-color);
+      cursor: pointer;
+    }
+
+    #light-toggle:hover {
+      color: var(--global-hover-color);
+    }
+
+    #light-toggle svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    #light-toggle .icon-sun { display: none; }
+    #light-toggle .icon-moon { display: block; }
+    html[data-theme="dark"] #light-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] #light-toggle .icon-moon { display: none; }
+
+    /* Scroll progress bar matching al-folio */
+    #progress {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      z-index: 1020;
+      width: 100%;
+      height: 2px;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: transparent;
+    }
+
+    #progress::-webkit-progress-bar { background: transparent; }
+    #progress::-webkit-progress-value { background: var(--global-theme-color); }
+    #progress::-moz-progress-bar { background: var(--global-theme-color); }
+
+    /* Page header matching al-folio layout: page */
+    .page-content {
+      margin-top: 3rem;
+    }
+
+    .post-header {
+      margin-bottom: 1.75rem;
+    }
+
+    h1.post-title {
+      margin: 0 0 0.45rem;
+      font-size: 2.25rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--global-text-color);
+    }
+
+    .post-description {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--global-text-color-light);
+    }
+
+    .talks-lead {
+      max-width: 46rem;
+      margin: 0 0 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--global-text-color);
+    }
+
+    /* Search bar matching /publications/ */
+    .pub-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .pub-search-input {
+      flex: 1 1 auto;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 8px;
+      background: var(--global-card-bg-color);
+      color: var(--global-text-color);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .pub-search-input:focus {
+      outline: none;
+      border-color: var(--global-theme-color);
+    }
+
+    .pub-search-count {
+      font-size: 0.8rem;
+      color: var(--global-text-color-light);
+      white-space: nowrap;
+    }
+
+    /* 2-column card grid matching /tools/ and /teaching/ */
+    .talks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .talk-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 14px;
+      background: var(--global-card-bg-color);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .talk-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--global-theme-color);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .talk-card-visual {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-bottom: 1px solid var(--global-divider-color);
+      background: var(--panel-bg);
+    }
+
+    .talk-card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    html[data-theme="dark"] .talk-card-visual img {
+      filter: brightness(0.93);
+    }
+
+    .talk-card-visual:hover img {
+      transform: scale(1.02);
+    }
+
+    .talk-visual-action {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.36rem 0.65rem;
+      border: 1px solid var(--global-theme-color);
+      border-radius: 999px;
+      color: var(--global-theme-color);
+      background: var(--global-card-bg-color);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .talk-card-visual:hover .talk-visual-action {
+      color: var(--global-hover-text-color);
+      background: var(--global-theme-color);
+    }
+
+    .talk-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.1rem 1.2rem 1.2rem;
+    }
+
+    .talk-card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .talk-kicker {
+      color: var(--global-theme-color);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .talk-lang {
+      padding: 0.1rem 0.42rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 4px;
+      color: var(--global-text-color-light);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .talk-card h2 {
+      margin: 0.45rem 0 0.35rem;
+      font-size: 1.22rem;
+      font-weight: 500;
+      line-height: 1.22;
+    }
+
+    .talk-card h2 a {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+
+    .talk-card h2 a:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+
+    .talk-venue {
+      margin: 0 0 0.65rem;
+      color: var(--global-text-color);
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .talk-desc {
+      margin: 0 0 1rem;
+      color: var(--global-text-color-light);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .talk-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .talk-links a {
+      padding: 0.36rem 0.64rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+      color: var(--global-text-color);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .talk-links a:hover {
+      border-color: var(--global-theme-color);
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+
+    .talk-links a.primary {
+      border-color: var(--global-theme-color);
+      color: var(--global-hover-text-color);
+      background: var(--global-theme-color);
+    }
+
+    .talk-links a.primary:hover {
+      color: var(--global-hover-text-color);
+      opacity: 0.9;
+    }
+
+    .talks-footer-note {
+      margin-top: 2rem;
+      padding: 1rem 1.15rem;
+      border-left: 3px solid var(--global-theme-color);
+      color: var(--global-text-color-light);
+      background: var(--global-card-bg-color);
+      font-size: 0.9rem;
+    }
+
+    .talks-footer-note strong {
+      color: var(--global-text-color);
+    }
+
+    /* Fixed bottom footer matching al-folio */
+    footer.fixed-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1020;
+      background-color: var(--global-footer-bg-color);
+      border-top: 1px solid var(--global-divider-color);
+      font-size: 0.75rem;
+    }
+
+    footer.fixed-bottom .container {
+      color: var(--global-footer-text-color);
+      padding-top: 9px;
+      padding-bottom: 8px;
+    }
+
+    footer.fixed-bottom a {
+      color: var(--global-footer-link-color);
+    }
+
+    footer.fixed-bottom a:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 767.98px) {
+      .talks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .navbar-toggler {
+        display: inline-block;
+      }
+
+      .navbar-collapse {
+        display: none;
+        width: 100%;
+        padding-top: 0.4rem;
+      }
+
+      .navbar-collapse.show {
+        display: block;
+      }
+
+      .navbar-nav {
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .toggle-container {
+        margin-left: 0;
+        padding: 0.35rem 0.4rem;
+      }
+
+      .page-content {
+        margin-top: 2rem;
+      }
+
+      body {
+        padding-bottom: 92px;
+      }
+    }
+  </style>
+  <script src="statystyki.js" defer></script>
+</head>
 <body>
-  <div class="container">
-    <a class="brand" href="https://lszoszk.github.io/"><b>Łukasz </b>Szoszkiewicz</a>
+  <header>
+    <nav id="navbar" class="navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="/"><strong>Łukasz</strong>&nbsp;Szoszkiewicz</a>
 
-    <header class="post-header">
-      <h1 class="post-title">talks</h1>
-      <p class="post-description">Slide decks from talks &amp; presentations. Open in Chrome or Safari; navigate with arrow keys / space.</p>
-    </header>
+        <button class="navbar-toggler" id="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
 
-    <article class="talk">
-      <a class="thumb" href="prywatnosc-mysli/"><img src="img/prywatnosc-mysli.jpeg" alt="Łukasz Szoszkiewicz giving the talk Prywatność myśli at the Śląski Festiwal Nauki, Katowice, 5 December 2026" loading="lazy"></a>
-      <div>
-        <div class="date">Dec 5, 2026</div>
-        <h2><a href="prywatnosc-mysli/">Prywatność myśli: prawa człowieka w epoce neurotechnologii</a></h2>
-        <div class="meta">Śląski Festiwal Nauki, Katowice (in Polish)</div>
-        <p>Popular-science talk on mental privacy: the training headband used by Iga Świątek and the investigation into its Chinese maker, EEG headbands in a Chinese classroom, what EEG and fMRI record, inner speech and a “password” for thoughts in speech implants, and how the law responds: Chile’s constitution, US state laws, the EU AI Act ban on emotion recognition at school and work, UNESCO and the UN Secretary-General’s 2026 report. Dark mode (D), full screen (F) and a reading view on phones.</p>
+        <div class="navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="/">about</a></li>
+            <li class="nav-item"><a class="nav-link" href="/publications/">publications</a></li>
+            <li class="nav-item"><a class="nav-link" href="/research/">research</a></li>
+            <li class="nav-item"><a class="nav-link" href="/tools/">tools</a></li>
+            <li class="nav-item"><a class="nav-link" href="/teaching/">teaching</a></li>
+            <li class="nav-item active"><a class="nav-link" href="/talks/" aria-current="page">talks</a></li>
+            <li class="nav-item"><a class="nav-link" href="/cv/">cv</a></li>
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change theme">
+                <svg class="icon-moon" viewBox="0 0 384 512" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 512 512" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
-    </article>
+    </nav>
+    <progress id="progress" value="0"></progress>
+  </header>
 
-    <article class="talk">
-      <a class="thumb" href="nhrap-valencia-2026/"><img src="img/nhrap-valencia-2026.jpeg" alt="Title slide: Assistance Without Surrender, Testing AI on the evidence work of National Human Rights Action Plans" loading="lazy"></a>
-      <div>
-        <div class="date">Dec 3–4, 2026</div>
-        <h2><a href="nhrap-valencia-2026/">Assistance Without Surrender</a></h2>
-        <div class="meta">Workshop on National Human Rights Action Planning, Valencia (with Magdalena Marynowska) · <a class="theme" href="https://lszoszk.github.io/UnitedNations_recommendations/nhrap-compiler/">NHRAP Evidence Compiler</a></div>
-        <p>Which parts of the evidence work behind a national human rights action plan may AI support: five ways of dividing work between AI and people, the risk of cognitive surrender, a pilot that places the recommendations of the Committee on the Rights of Persons with Disabilities to Finland under the themes of its plan, and a prototype that compiles a State’s UN recommendations by the areas of the OHCHR Handbook, with Chalabi’s thirteen criteria showing where people decide.</p>
-      </div>
-    </article>
+  <main class="container page-content">
+    <div class="post">
+      <header class="post-header">
+        <h1 class="post-title">talks</h1>
+        <p class="post-description">Interactive slide decks from talks, lectures, and conference panels on AI, neurotechnology, and human rights.</p>
+      </header>
 
-    <article class="talk">
-      <a class="thumb" href="ciemna-strona-ksiezyca/"><img src="img/ciemna-strona-ksiezyca.jpeg" alt="Title slide: a white prism splitting a beam of light into a rainbow, after The Dark Side of the Moon (1973)" loading="lazy"></a>
-      <div>
-        <div class="date">Nov 19, 2026</div>
-        <h2><a href="ciemna-strona-ksiezyca/">Ciemna strona Księżyca</a></h2>
-        <div class="meta">Opening lecture, <a class="theme" href="https://forumpodatkowe.amu.edu.pl/">Forum Podatkowe 2026</a> · Faculty of Law and Administration, Adam Mickiewicz University, Poznań (in Polish) · <a class="theme" href="https://www.youtube.com/live/hegUlw2CP90?t=3110">recording from 51:50</a></div>
-        <p>How AI changes the work of lawyers: what firms allow and what their staff use, 11 Polish rulings that found AI hallucinations, the same test on Article 349 of the Tax Ordinance for models from successive years, five models failing in different places and a search tool for the resolutions of the Council for Counteracting Tax Avoidance built with AI in a few minutes.</p>
-      </div>
-    </article>
+      <p class="talks-lead">Most decks below are self-contained web presentations — open in Chrome or Safari and navigate with arrow keys or space.</p>
 
-    <article class="talk">
-      <a class="thumb" href="msz-hudoc-2026/"><img src="img/msz-hudoc-2026.jpeg" alt="Kadr z filmu o HUDOC Researcher: liczba wyroków w bazie, 20 123 po angielsku i 9 283 tylko po francusku" loading="lazy"></a>
-      <div>
-        <div class="date">Nov 18, 2026</div>
-        <h2><a href="msz-hudoc-2026/">Właściwy akapit w dwie minuty</a></h2>
-        <div class="meta">Ministry of Foreign Affairs of Poland, Warsaw (in Polish)</div>
-        <p>HUDOC Researcher and the other tools for Polish judges: what the database holds and how it is updated, a phrase found in 149 judgments against Poland, facts described in Polish that bring up Polish cases, citation checks, an AI assistant connected through MCP, and two ways to work together.</p>
+      <div class="pub-search-bar">
+        <input id="talks-search" class="pub-search-input" type="search" placeholder="Filter talks by title, venue, topic, or language…" aria-label="Filter talks" />
+        <span id="talks-search-count" class="pub-search-count" aria-live="polite"></span>
       </div>
-    </article>
-    <article class="talk">
-      <a class="thumb" href="knowvember-2026/"><img src="img/knowvember-2026.jpeg" alt="Title slide: Find It. Cite It. Check It, with paragraph 40 of General Comment No. 37 found, cited and checked" loading="lazy"></a>
-      <div>
-        <div class="date">Nov 10, 2026</div>
-        <h2><a href="knowvember-2026/">Find It. Cite It. Check It: From Paragraphs to Votes</a></h2>
-        <div class="meta">Knowvember, Office of the United Nations High Commissioner for Human Rights (online)</div>
-        <p>Hands-on searching of UN human rights sources on one question, the words “necessary in a democratic society” in Article 21 ICCPR: General Comment No. 37 in the UN Human Rights Database, the 1952 vote in the Travaux Préparatoires, the Council’s votes on peaceful protests and the recommendations to States in UHRI+, with a benchmark of search by meaning and the MCP connectors.</p>
-      </div>
-    </article>
 
-    <article class="talk">
-      <a class="thumb" href="neurotechnology-education/"><img src="img/neurotechnology-education.jpeg" alt="Hugo Gernsback at his desk wearing the Isolator helmet, Science and Invention, July 1925" loading="lazy"></a>
-      <div>
-        <div class="date">Nov 5, 2026</div>
-        <h2><a href="neurotechnology-education/">Neurotechnology and the Right to Education</a></h2>
-        <div class="meta">Panel “Reframing the Right to Education in International Law? A Focus on Article 13 of the ICESCR” · with Michał Klichowski</div>
-        <p>Limits on the use of such technology, or part of high-quality education under Article 13 ICESCR? From Gernsback’s 1925 Isolator to EEG headbands in classrooms: three answers (Council of Europe, UNESCO, EU AI Act), three thresholds, and why Article 13 needs guidance rather than amendment.</p>
-      </div>
-    </article>
+      <div class="talks-grid" id="talks-grid">
+        <article class="talk-card">
+          <a class="talk-card-visual" href="prywatnosc-mysli/" aria-label="Open slides: Prywatność myśli">
+            <img src="img/prywatnosc-mysli.jpeg" alt="Łukasz Szoszkiewicz giving the talk Prywatność myśli at the Śląski Festiwal Nauki, Katowice, 5 December 2026" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Dec 5, 2026</span>
+              <span class="talk-lang">PL</span>
+            </div>
+            <h2><a href="prywatnosc-mysli/">Prywatność myśli: prawa człowieka w epoce neurotechnologii</a></h2>
+            <p class="talk-venue">Śląski Festiwal Nauki, Katowice</p>
+            <p class="talk-desc">Popular-science talk on mental privacy: the training headband used by Iga Świątek and the investigation into its Chinese maker, EEG headbands in a Chinese classroom, what EEG and fMRI record, inner speech and a “password” for thoughts in speech implants, and how the law responds: Chile’s constitution, US state laws, the EU AI Act ban on emotion recognition at school and work, UNESCO and the UN Secretary-General’s 2026 report.</p>
+            <div class="talk-links">
+              <a class="primary" href="prywatnosc-mysli/">Open slides <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
 
-    <article class="talk">
-      <a class="thumb" href="nowy-swiat/"><img src="img/nowy-swiat.jpeg" alt="Pixel-art hero on an illuminated forest clearing, from the opening slide of the Nowy Świat lecture" loading="lazy"></a>
-      <div>
-        <div class="date">Oct 2, 2026</div>
-        <h2><a href="nowy-swiat/">Why study law if AI already knows the provisions?</a></h2>
-        <div class="meta">Faculty of Law and Administration, Adam Mickiewicz University, Poznań</div>
-        <p>Opening lecture for first-year law &amp; administration students: a playable, HoMM-style map through legal-AI research — jagged frontiers, courts, hallucinated case law, and what's still worth learning by hand.</p>
-      </div>
-    </article>
+        <article class="talk-card">
+          <a class="talk-card-visual" href="nhrap-valencia-2026/" aria-label="Open slides: Assistance Without Surrender">
+            <img src="img/nhrap-valencia-2026.jpeg" alt="Title slide: Assistance Without Surrender, Testing AI on the evidence work of National Human Rights Action Plans" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Dec 3–4, 2026</span>
+              <span class="talk-lang">EN</span>
+            </div>
+            <h2><a href="nhrap-valencia-2026/">Assistance Without Surrender</a></h2>
+            <p class="talk-venue">Workshop on National Human Rights Action Planning, Valencia (with Magdalena Marynowska)</p>
+            <p class="talk-desc">Which parts of the evidence work behind a national human rights action plan may AI support: five ways of dividing work between AI and people, the risk of cognitive surrender, a pilot placing CRPD recommendations to Finland under its plan’s themes, and a prototype compiling UN recommendations by OHCHR Handbook areas.</p>
+            <div class="talk-links">
+              <a class="primary" href="nhrap-valencia-2026/">Open slides <span aria-hidden="true">↗</span></a>
+              <a href="https://lszoszk.github.io/UnitedNations_recommendations/nhrap-compiler/" target="_blank" rel="noopener noreferrer">NHRAP Compiler <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
 
-    <article class="talk">
-      <a class="thumb" href="ai4good/"><img src="img/ai4good.jpeg" alt="Łukasz Szoszkiewicz at the Geneva Human Rights Hub booth, AI for Good 2026, Geneva" style="object-position:center 40%" loading="lazy"></a>
-      <div>
-        <div class="date">Jul 7–10, 2026</div>
-        <h2><a href="ai4good/">Building human-rights tools with gen AI</a></h2>
-        <div class="meta"><a class="theme" href="https://aiforgood.itu.int">AI for Good Global Summit</a> · Geneva Human Rights Hub booth · Palexpo, Geneva</div>
-        <p>Booth poster: scan the tools, plus what I do — I build small open human-rights tools and teach AI literacy.</p>
-      </div>
-    </article>
+        <article class="talk-card">
+          <a class="talk-card-visual" href="ciemna-strona-ksiezyca/" aria-label="Open slides: Ciemna strona Księżyca">
+            <img src="img/ciemna-strona-ksiezyca.jpeg" alt="Title slide: a white prism splitting a beam of light into a rainbow, after The Dark Side of the Moon (1973)" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Nov 19, 2026</span>
+              <span class="talk-lang">PL</span>
+            </div>
+            <h2><a href="ciemna-strona-ksiezyca/">Ciemna strona Księżyca</a></h2>
+            <p class="talk-venue">Opening lecture, Forum Podatkowe 2026 · Faculty of Law and Administration, AMU Poznań</p>
+            <p class="talk-desc">How AI changes the work of lawyers: what firms allow and what their staff use, 11 Polish rulings that found AI hallucinations, the same test on Article 349 of the Tax Ordinance across successive models, five models failing in different places, and a search tool built with AI in minutes.</p>
+            <div class="talk-links">
+              <a class="primary" href="ciemna-strona-ksiezyca/">Open slides <span aria-hidden="true">↗</span></a>
+              <a href="https://www.youtube.com/live/hegUlw2CP90?t=3110" target="_blank" rel="noopener noreferrer">Recording <span aria-hidden="true">↗</span></a>
+              <a href="https://forumpodatkowe.amu.edu.pl/" target="_blank" rel="noopener noreferrer">Event <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
 
-    <article class="talk">
-      <a class="thumb" href="wsis2026/"><img src="img/wsis2026.jpeg" alt="Łukasz Szoszkiewicz on a panel at WSIS Forum 2026, Geneva" style="object-position:center 40%" loading="lazy"></a>
-      <div>
-        <div class="date">Jul 2026</div>
-        <h2><a href="wsis2026/">Leveraging gen AI for human-rights data access</a></h2>
-        <div class="meta"><a class="theme" href="https://www.itu.int/net4/wsis/forum/">WSIS Forum 2026</a> · Geneva</div>
-        <p>Building transparent, testable human-rights tools with generative AI: the UN Human Rights Database, the ECtHR HUDOC Researcher, and more.</p>
-      </div>
-    </article>
+        <article class="talk-card">
+          <a class="talk-card-visual" href="msz-hudoc-2026/" aria-label="Open slides: Właściwy akapit w dwie minuty">
+            <img src="img/msz-hudoc-2026.jpeg" alt="Kadr z filmu o HUDOC Researcher: liczba wyroków w bazie, 20 123 po angielsku i 9 283 tylko po francusku" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Nov 18, 2026</span>
+              <span class="talk-lang">PL</span>
+            </div>
+            <h2><a href="msz-hudoc-2026/">Właściwy akapit w dwie minuty</a></h2>
+            <p class="talk-venue">Ministry of Foreign Affairs of Poland, Warsaw</p>
+            <p class="talk-desc">HUDOC Researcher and other tools for Polish judges: what the database holds and how it is updated, a phrase found in 149 judgments against Poland, facts described in Polish retrieving Polish cases, citation checks, an AI assistant connected through MCP, and two ways to collaborate.</p>
+            <div class="talk-links">
+              <a class="primary" href="msz-hudoc-2026/">Open slides <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
 
-    <footer>Łukasz Szoszkiewicz · <a class="theme" href="https://prawo.amu.edu.pl/en/">Adam Mickiewicz University, Poznań</a> · Expert to the AI and Education Group, Council of Europe</footer>
-  </div>
+        <article class="talk-card">
+          <a class="talk-card-visual" href="knowvember-2026/" aria-label="Open slides: Find It. Cite It. Check It">
+            <img src="img/knowvember-2026.jpeg" alt="Title slide: Find It. Cite It. Check It, with paragraph 40 of General Comment No. 37 found, cited and checked" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Nov 10, 2026</span>
+              <span class="talk-lang">EN</span>
+            </div>
+            <h2><a href="knowvember-2026/">Find It. Cite It. Check It: From Paragraphs to Votes</a></h2>
+            <p class="talk-venue">Knowvember, Office of the UN High Commissioner for Human Rights (online)</p>
+            <p class="talk-desc">Hands-on searching of UN human rights sources on “necessary in a democratic society” in Article 21 ICCPR: General Comment No. 37 in UNHRDB, the 1952 vote in the Travaux Préparatoires, HRC votes on peaceful protests, and recommendations in UHRI+, with semantic search benchmarks and MCP connectors.</p>
+            <div class="talk-links">
+              <a class="primary" href="knowvember-2026/">Open slides <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="talk-card">
+          <a class="talk-card-visual" href="neurotechnology-education/" aria-label="Open slides: Neurotechnology and the Right to Education">
+            <img src="img/neurotechnology-education.jpeg" alt="Hugo Gernsback at his desk wearing the Isolator helmet, Science and Invention, July 1925" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Nov 5, 2026</span>
+              <span class="talk-lang">EN</span>
+            </div>
+            <h2><a href="neurotechnology-education/">Neurotechnology and the Right to Education</a></h2>
+            <p class="talk-venue">Panel “Reframing the Right to Education in International Law? Article 13 ICESCR” · with Michał Klichowski</p>
+            <p class="talk-desc">Limits on the use of neurotechnology, or part of high-quality education under Article 13 ICESCR? From Gernsback’s 1925 Isolator to EEG headbands in classrooms: three answers (Council of Europe, UNESCO, EU AI Act), three thresholds, and why Article 13 needs guidance rather than amendment.</p>
+            <div class="talk-links">
+              <a class="primary" href="neurotechnology-education/">Open slides <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="talk-card">
+          <a class="talk-card-visual" href="nowy-swiat/" aria-label="Open slides: Why study law if AI already knows the provisions?">
+            <img src="img/nowy-swiat.jpeg" alt="Pixel-art hero on an illuminated forest clearing, from the opening slide of the Nowy Świat lecture" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Oct 2, 2026</span>
+              <span class="talk-lang">PL / EN</span>
+            </div>
+            <h2><a href="nowy-swiat/">Why study law if AI already knows the provisions?</a></h2>
+            <p class="talk-venue">Opening lecture · Faculty of Law and Administration, AMU Poznań</p>
+            <p class="talk-desc">Opening lecture for first-year law &amp; administration students: a playable, HoMM-style map through legal-AI research — jagged frontiers, courts, hallucinated case law, and what is still worth learning by hand.</p>
+            <div class="talk-links">
+              <a class="primary" href="nowy-swiat/">Open slides <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="talk-card">
+          <a class="talk-card-visual" href="ai4good/" aria-label="Open poster: Building human-rights tools with gen AI">
+            <img src="img/ai4good.jpeg" alt="Łukasz Szoszkiewicz at the Geneva Human Rights Hub booth, AI for Good 2026, Geneva" style="object-position: center 40%;" loading="lazy" />
+            <span class="talk-visual-action">Poster <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Jul 7–10, 2026</span>
+              <span class="talk-lang">EN</span>
+            </div>
+            <h2><a href="ai4good/">Building human-rights tools with gen AI</a></h2>
+            <p class="talk-venue">AI for Good Global Summit · Geneva Human Rights Hub booth, Palexpo Geneva</p>
+            <p class="talk-desc">Booth poster showcasing open-source human rights research tools and AI literacy training for human rights professionals.</p>
+            <div class="talk-links">
+              <a class="primary" href="ai4good/">Open poster <span aria-hidden="true">↗</span></a>
+              <a href="https://aiforgood.itu.int" target="_blank" rel="noopener noreferrer">AI for Good <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="talk-card">
+          <a class="talk-card-visual" href="wsis2026/" aria-label="Open slides: Leveraging gen AI for human-rights data access">
+            <img src="img/wsis2026.jpeg" alt="Łukasz Szoszkiewicz on a panel at WSIS Forum 2026, Geneva" style="object-position: center 40%;" loading="lazy" />
+            <span class="talk-visual-action">Slides <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="talk-card-body">
+            <div class="talk-card-heading">
+              <span class="talk-kicker">Jul 2026</span>
+              <span class="talk-lang">EN</span>
+            </div>
+            <h2><a href="wsis2026/">Leveraging gen AI for human-rights data access</a></h2>
+            <p class="talk-venue">WSIS Forum 2026 · Geneva</p>
+            <p class="talk-desc">Building transparent, testable human-rights tools with generative AI: the UN Human Rights Database, the ECtHR HUDOC Researcher, and more.</p>
+            <div class="talk-links">
+              <a class="primary" href="wsis2026/">Open slides <span aria-hidden="true">↗</span></a>
+              <a href="https://www.itu.int/net4/wsis/forum/" target="_blank" rel="noopener noreferrer">WSIS Forum <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="talks-footer-note">
+        <strong>Looking for workshops or university courses?</strong>
+        Hands-on trainings and course syllabi are listed on <a href="/teaching/">teaching</a>, and the open-source platforms featured in these talks live under <a href="/tools/">tools</a>.
+      </div>
+    </div>
+  </main>
+
+  <footer class="fixed-bottom">
+    <div class="container">
+      &copy; Copyright 2026 Łukasz Szoszkiewicz. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a>. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle synced with al-folio localStorage key "theme"
+      var toggleBtn = document.getElementById("light-toggle");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", cur);
+          try { localStorage.setItem("theme", cur); } catch (e) {}
+        });
+      }
+
+      // Mobile navbar toggle
+      var navToggle = document.getElementById("navbar-toggler");
+      var navCollapse = document.getElementById("navbarNav");
+      if (navToggle && navCollapse) {
+        navToggle.addEventListener("click", function () {
+          var open = navCollapse.classList.toggle("show");
+          navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+
+      // Scroll progress bar
+      var progress = document.getElementById("progress");
+      if (progress) {
+        var updateProgress = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          progress.max = Math.max(1, max);
+          progress.value = window.scrollY || 0;
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        updateProgress();
+      }
+
+      // Live talks filter
+      var input = document.getElementById("talks-search");
+      var countEl = document.getElementById("talks-search-count");
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#talks-grid .talk-card"));
+      if (input && cards.length) {
+        var fold = function (s) {
+          return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        };
+        var texts = cards.map(function (c) { return fold(c.textContent); });
+        var filter = function () {
+          var words = fold(input.value).split(/\s+/).filter(Boolean);
+          var shown = 0;
+          cards.forEach(function (c, i) {
+            var ok = words.every(function (w) { return texts[i].indexOf(w) !== -1; });
+            c.style.display = ok ? "" : "none";
+            if (ok) shown++;
+          });
+          countEl.textContent = words.length ? (shown + " of " + cards.length) : (cards.length + " talks");
+        };
+        input.addEventListener("input", filter);
+        filter();
+      }
+    })();
+  </script>
 </body>
 </html>
